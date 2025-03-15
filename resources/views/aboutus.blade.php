@@ -1,6 +1,8 @@
+<x-header />
 
 <!--About us contain section-->
 <article id="aboutus">
+    <img src="{{ asset('picture/aboutus/hello.jpg') }}" alt="Hello Photo">
     <h1>About Us</h1>
     <p>Welcome to ENKORE KPOP STORE, your premier destination for all things K-Pop in Malaysia and beyond. As a Malaysia-based distributor, we pride ourselves on offering an extensive selection of 100% AUTHENTIC original albums and goods sourced directly from Korea.</p>
 
@@ -12,3 +14,5 @@
 
     <p>Whether you're a seasoned K-Pop aficionado or just beginning your journey into the world of Korean music and culture, ENKORE KPOP STORE is your ultimate destination. Join us as we embark on this exciting adventure, bringing the best of K-Pop to fans around the globe.</p>
 </article>
+
+<x-footer />
