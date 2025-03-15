@@ -13,9 +13,34 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('homepage');
+})->name('homepage');
+
+Route::get('/aboutus', function () {
+    return view('aboutus');
+})->name('aboutus');
+
+Route::get('/products', function () {
+    return view('products');
+})->name('products');
+
+Route::get('/contactus', function () {
+    return view('contactus');
+})->name('contactus');
+
+Route::get('/profile', function () {
+    return view('profile');
+})->name('profile');
+
+Route::get('/purchase', function () {
+    return view('purchase');
+})->name('purchase');
+
+Route::get('/cart', function () {
+    return view('cart');
+})->name('cart');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
