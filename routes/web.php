@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\CartController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -38,9 +38,12 @@ Route::get('/purchase', function () {
     return view('purchase');
 })->name('purchase');
 
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
+// Cart
+Route::get('/cart', [CartController::class, 'index'])->name('cart');
+Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
+Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
+Route::get('/cart/remove/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/order', [CartController::class, 'placeOrder'])->name('cart.order');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
