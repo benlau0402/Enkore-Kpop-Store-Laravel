@@ -50,4 +50,8 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 
+Route::get('/payment', function () {
+    return view('payment');
+})->name('payment');
+
 require __DIR__.'/auth.php';
