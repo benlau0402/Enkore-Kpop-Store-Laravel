@@ -14,14 +14,14 @@ class Product extends Migration
     public function up()
     {
         Schema :: create('products', function (Blueprint $table) {
-            $table->id('productID');
-            $table->string('description');
-            $table->string('price');
-            $table->string('quantity');
+            $table->id();
+            $table->string('name');
+            $table->decimal('price', 10, 2);
+            $table->integer('quantity');
             $table->string('image');
-            $table->string('imageDesc');
-            $table->string('imageGroup');
-            $table->string('categoryID');
+            $table->string('image_desc');
+            $table->string('image_group');
+            $table->string('category');
             $table->timestamps();
         });
     }
