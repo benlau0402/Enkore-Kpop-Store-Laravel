@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class Users extends Migration
+class User extends Migration
 {
     /**
      * Run the migrations.
@@ -14,13 +14,13 @@ class Users extends Migration
     public function up()
     {
         Schema :: create('users', function (Blueprint $table) {
-            $table->id('userID');
+            $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->string('phone');
-            $table->string('address');
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
             $table->string('password');
-            $table->string('role');
+            $table->enum('role', ['admin', 'customer'])->default('customer');
             $table->timestamps();
         });
     }
