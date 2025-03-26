@@ -21,8 +21,9 @@ class UserSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'admin@gmail.com',
                 'phone' => '0123456789',
-                'password' => Hash::make('123'), // Hash password
-                'role' => 'admin', // Admin role
+                'address' => null,
+                'password' => Hash::make('123'),
+                'role' => 'admin',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -30,7 +31,7 @@ class UserSeeder extends Seeder
                 'name' => 'Ben',
                 'email' => 'ben@gmail.com',
                 'phone' => '0123456789',
-                'address' => 'Kota Kinabalu, Sabah',
+                'address' => 'Kota Kinabalu, Sabah', 
                 'password' => Hash::make('123'),
                 'role' => 'customer',
                 'created_at' => now(),

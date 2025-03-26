@@ -14,7 +14,7 @@ class ProductSeeder extends Seeder
      */
     public function run()
     {
-        Product::table('products')->insert([
+        Product::insert([
             [
                 'name' => 'LE SSERAFIM - 3rd Mini Album EASY (COMPACT Ver.) [Kim Chaewon ver.]',
                 'price' => 70,
@@ -34,7 +34,6 @@ class ProductSeeder extends Seeder
                 'category' => 'LE SSERAFIM',
             ],
             [
-                'productId' => 3,
                 'name' => 'LE SSERAFIM - 3rd Mini Album EASY (COMPACT Ver.) [Kazuha ver.]',
                 'price' => 70,
                 'quantity' => 50,
@@ -44,7 +43,6 @@ class ProductSeeder extends Seeder
                 'category' => 'LE SSERAFIM',
             ],
             [
-                'productId' => 4,
                 'name' => 'LE SSERAFIM - 3rd Mini Album EASY (COMPACT Ver.) [Sakura ver.]',
                 'price' => 70,
                 'quantity' => 50,
@@ -54,7 +52,6 @@ class ProductSeeder extends Seeder
                 'category' => 'LE SSERAFIM',
             ],
             [
-                'productId' => 5,
                 'name' => 'iKON - iKON 2024 Season Greeting (KON HOUSE)',
                 'price' => 200,
                 'quantity' => 50,
@@ -64,7 +61,6 @@ class ProductSeeder extends Seeder
                 'category' => 'iKON',
             ],
             [
-                'productId' => 6,
                 'name' => "iKON - iKON's The DreamPing PHOTOBOOK",
                 'price' => 150,
                 'quantity' => 50,
@@ -74,7 +70,6 @@ class ProductSeeder extends Seeder
                 'category' => 'iKON',
             ],
             [
-                'productId' => 7,
                 'name' => 'iKON - FLASHBACK KiT',
                 'price' => 70,
                 'quantity' => 50,
@@ -84,7 +79,6 @@ class ProductSeeder extends Seeder
                 'category' => 'iKON',
             ],
             [
-                'productId' => 8,
                 'name' => 'iKON - Official Light Stick VER.2023',
                 'price' => 250,
                 'quantity' => 50,
@@ -94,7 +88,6 @@ class ProductSeeder extends Seeder
                 'category' => 'iKON',
             ],
             [
-                'productId' => 9,
                 'name' => 'NCT DREAM - ISTJ (Photobook Ver.)',
                 'price' => 120,
                 'quantity' => 50,
@@ -104,7 +97,6 @@ class ProductSeeder extends Seeder
                 'category' => 'NCT DREAM',
             ],
             [
-                'productId' => 10,
                 'name' => 'NCT 127 - Fact Check (Photobook Ver.)',
                 'price' => 130,
                 'quantity' => 50,
@@ -114,7 +106,6 @@ class ProductSeeder extends Seeder
                 'category' => 'NCT DREAM',
             ],
             [
-                'productId' => 11,
                 'name' => 'SEVENTEEN - SEVENTEENTH HEAVEN (Weverse Ver.)',
                 'price' => 140,
                 'quantity' => 50,
@@ -124,7 +115,6 @@ class ProductSeeder extends Seeder
                 'category' => 4,
             ],
             [
-                'productId' => 12,
                 'name' => 'BLACKPINK - BLACKPINK 2024 Welcoming Collection',
                 'price' => 180,
                 'quantity' => 50,
@@ -134,7 +124,6 @@ class ProductSeeder extends Seeder
                 'category' => 5,
             ],
             [
-                'productId' => 13,
                 'name' => 'TWICE - Ready to Be (Digipack Ver.)',
                 'price' => 100,
                 'quantity' => 50,
