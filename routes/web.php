@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SearchController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,9 +30,9 @@ Route::get('/aboutus', function () {
     return view('aboutus');
 })->name('aboutus');
 
-Route::get('/products', function () {
-    return view('products');
-})->name('products');
+// Route::get('/products', function () {
+//     return view('products');
+// })->name('products');
 
 Route::get('/contactus', function () {
     return view('contactus');
@@ -43,6 +45,12 @@ Route::get('/profile', function () {
 Route::get('/purchase', function () {
     return view('purchase');
 })->name('purchase');
+
+Route::get('/products', [ProductController::class, 'index'])->name('products');
+
+Route::get('search', [SearchController::class, 'searchProducts'])->name('search');
+Route::get('/autocomplete', [SearchController::class, 'searchAutoComplete'])->name('searchprodectajax');
+
 
 // Cart
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
