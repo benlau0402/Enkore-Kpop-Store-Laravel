@@ -1,0 +1,14 @@
+Drop all the existing tables and done seeding at the same time.
+php artisan migrate:fresh --seed
+
+Run the seeder manually and check for errors
+php artisan db:seed --class=UserSeeder
+
+Check Migration Status
+php artisan migrate:status
+
+Create a New Migration
+php artisan make:migration create_orders_table
+
+Create a New Seeder
+php artisan make:seeder ProductSeeder
