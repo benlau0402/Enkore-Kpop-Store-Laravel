@@ -4,7 +4,11 @@
     <div class="products-con">
         <!-- Example hero/banner image -->
         <div class="products-sec1">
-            <img src="{{ asset('picture/newjeans/group-photo.jpg') }}" alt="Newjeans Group Photo">
+            @if($products->isNotEmpty())
+                <img src="{{ asset($products->first()->img_group) }}" alt="{{ $products->first()->name }}">
+            @else
+                <img src="{{ asset('default-image.jpg') }}" alt="No products available">
+            @endif
         </div>
 
         <!-- Top section with total product count and sort dropdown -->
