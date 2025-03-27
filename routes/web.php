@@ -16,9 +16,7 @@ use App\Http\Controllers\SearchController;
 */
 
 
-Route::get('/', function () {
-    return view('homepage');
-})->name('homepage');
+Route::get('/', [ProductController::class, 'bestSelling'])->name('homepage');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
