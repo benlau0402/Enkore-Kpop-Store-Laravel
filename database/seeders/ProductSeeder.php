@@ -22,7 +22,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/lesserafim/easy/chaewon.jpeg',
                 'img_desc' => 'picture/lesserafim/easy/product-desc.jpg',
                 'img_group' => 'picture/lesserafim/group-photo.jpg',
-                'category' => 'LE SSERAFIM',
+                'category' => '1',
             ],
             [
                 'name' => 'LE SSERAFIM - 3rd Mini Album EASY (COMPACT Ver.) [Hong Eunchae ver.]',
@@ -31,7 +31,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/lesserafim/easy/eunchae.jpeg',
                 'img_desc' => 'picture/lesserafim/easy/product-desc.jpg',
                 'img_group' => 'picture/lesserafim/group-photo.jpg',
-                'category' => 'LE SSERAFIM',
+                'category' => '1',
             ],
             [
                 'name' => 'LE SSERAFIM - 3rd Mini Album EASY (COMPACT Ver.) [Kazuha ver.]',
@@ -40,7 +40,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/lesserafim/easy/kazuha.jpeg',
                 'img_desc' => 'picture/lesserafim/easy/product-desc.jpg',
                 'img_group' => 'picture/lesserafim/group-photo.jpg',
-                'category' => 'LE SSERAFIM',
+                'category' => '1',
             ],
             [
                 'name' => 'LE SSERAFIM - 3rd Mini Album EASY (COMPACT Ver.) [Sakura ver.]',
@@ -49,7 +49,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/lesserafim/easy/sakura.jpeg',
                 'img_desc' => 'picture/lesserafim/easy/product-desc.jpg',
                 'img_group' => 'picture/lesserafim/group-photo.jpg',
-                'category' => 'LE SSERAFIM',
+                'category' => '1',
             ],
             [
                 'name' => 'iKON - iKON 2024 Season Greeting (KON HOUSE)',
@@ -58,7 +58,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/ikon/ikon-2024-season-greeting/album.jpg',
                 'img_desc' => 'picture/ikon/ikon-2024-season-greeting/product-desc.jpg',
                 'img_group' => 'picture/ikon/group-photo.jpg',
-                'category' => 'iKON',
+                'category' => '2',
             ],
             [
                 'name' => "iKON - iKON's The DreamPing PHOTOBOOK",
@@ -67,7 +67,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/ikon/ikon_s-the-dreamping-photobook/album.jpg',
                 'img_desc' => 'picture/ikon/ikon_s-the-dreamping-photobook/product-desc.jpg',
                 'img_group' => 'picture/ikon/group-photo.jpg',
-                'category' => 'iKON',
+                'category' => '2',
             ],
             [
                 'name' => 'iKON - FLASHBACK KiT',
@@ -76,7 +76,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/ikon/ikon-flashback-kit-album/album.jpg',
                 'img_desc' => 'picture/ikon/ikon-flashback-kit-album/product-desc.jpg',
                 'img_group' => 'picture/ikon/group-photo.jpg',
-                'category' => 'iKON',
+                'category' => '2',
             ],
             [
                 'name' => 'iKON - Official Light Stick VER.2023',
@@ -85,7 +85,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/ikon/ikon-light-stick/lightstick.jpg',
                 'img_desc' => 'picture/ikon/ikon-light-stick/product-desc.jpg',
                 'img_group' => 'picture/ikon/group-photo.jpg',
-                'category' => 'iKON',
+                'category' => '2',
             ],
             [
                 'name' => 'NewJeans - Get Up 2nd EP The POWERPUFF GIRLS X NJ BOX Ver.',
@@ -94,7 +94,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/newjeans/newjeans-get up/album.jpg',
                 'img_desc' => 'picture/newjeans/newjeans-get up/product-desc.jpg',
                 'img_group' => 'picture/newjeans/group-photo.jpg',
-                'category' => 'NCT DREAM',
+                'category' => '4',
             ],
             [
                 'name' => 'New Jeans (Weverse Albums ver.)',
@@ -103,7 +103,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/newjeans/newjeans-get up/album.jpg',
                 'img_desc' => 'picture/newjeans/newjeans-get up/product-desc.jpg',
                 'img_group' => 'picture/newjeans/group-photo.jpg',
-                'category' => 'NCT DREAM',
+                'category' => '4',
             ],
             [
                 'name' => 'NewJeans Yearbook 22-23',
@@ -112,7 +112,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/newjeans/newjeans yearbook 22-23/album.jpg',
                 'img_desc' => 'picture/newjeans/newjeans yearbook 22-23/product-desc.jpg',
                 'img_group' => 'picture/newjeans/group-photo.jpg',
-                'category' => 4,
+                'category' => '4',
             ],
             [
                 'name' => "NewJeans - 2024 Season's Greetings [24/7 With NEWJEANS]",
@@ -121,7 +121,7 @@ class ProductSeeder extends Seeder
                 'img_album' => 'picture/newjeans/newjeans-2024 season_s greetings/album.jpg',
                 'img_desc' => 'picture/newjeans/newjeans-2024 season_s greetings/product-desc.png',
                 'img_group' => 'picture/newjeans/group-photo.jpg',
-                'category' => 5,
+                'category' => '4',
             ]
         ]);
     }
