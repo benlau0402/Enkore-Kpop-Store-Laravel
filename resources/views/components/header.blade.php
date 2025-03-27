@@ -33,17 +33,34 @@
             </ul>
         </div>
 
-        <div class="nav-sec3">
+                <div class="nav-sec3">
             <ul>
                 <li>
-                    <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
-                    <div class="drop-down-menu">
-                        <ul>
-                            <li><a href="{{ route('profile') }}">My account</a></li>
-                            <li><a href="{{ route('purchase') }}">My purchase</a></li>
-                            <li><a href="{{ route('logout') }}">Log Out</a></li>
-                        </ul>
-                    </div>
+                    @auth
+                        <!-- If the user is logged in -->
+                        <div class="dropdown">
+                            <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
+                            <div class="drop-down-menu" style="top: 65%; left: 0%;">
+                                <ul>
+                                    <li><a href="{{ route('profile') }}">My account</a></li>
+                                    <li><a href="{{ route('purchase') }}">My purchase</a></li>
+                                    <li>
+                                        <form method="POST" action="{{ route('logout') }}" style="display: flex;">
+                                            @csrf
+                                            <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
+                                                Log Out
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    @else
+                        <!-- If the user is not logged in -->
+                        <a href="{{ route('login') }}">
+                            <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
+                        </a>
+                    @endauth
                 </li>
             </ul>
         </div>

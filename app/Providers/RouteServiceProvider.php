@@ -7,6 +7,7 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -18,6 +19,22 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/dashboard';
+
+    /**
+     * Get the path the user should be redirected to after login.
+     *
+     * @return string
+     */
+    public static function redirectTo()
+    {
+        $user = Auth::user();
+
+        if ($user->role === 'admin') {
+            return '/dashboard'; // Admins go to the dashboard
+        }
+
+        return '/'; // Customers go to the homepage
+    }
 
     /**
      * The controller namespace for the application.

@@ -18,6 +18,12 @@ Route::get('/', function () {
     return view('homepage');
 })->name('homepage');
 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard'); // Create a 'dashboard.blade.php' view
+    })->name('dashboard')->middleware('role:admin'); // Only admins can access
+});
+
 Route::get('/aboutus', function () {
     return view('aboutus');
 })->name('aboutus');
@@ -49,9 +55,9 @@ Route::get('/product', function () {
     return view('product');
 })->name('product');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth'])->name('dashboard');
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth'])->name('dashboard');
 
 Route::get('/payment', function () {
     return view('payment');
