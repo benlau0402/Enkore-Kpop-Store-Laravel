@@ -16,4 +16,10 @@ class ProductController extends Controller
 
         return view('products', compact('products'));
     }
+
+    public function bestSelling()
+    {
+        $products = Product::inRandomOrder()->take(8)->get();
+        return view('homepage', compact('products'));
+    }
 }
