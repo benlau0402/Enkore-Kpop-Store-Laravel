@@ -25,126 +25,27 @@
             <img src="{{ asset('picture/home/back.png') }}" alt="Back Button" id="back-button">
             
             <div class="product-con">
-                <div class="products-container">
-                    <a href="#">
-                        <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
-                        <div class="product-name">
-                            <p>Newjeans Yearbook 22-23</p>
-                        </div>
-                        <div class="product-price">
-                            <p>RM 100</p>
-                        </div>
-                    </a>
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="1">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
-                </div>
-
-                <div class="products-container">
-                    <a href="#">
-                        <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
-                        <div class="product-name">
-                            <p>Newjeans Yearbook 22-23</p>
-                        </div>
-                        <div class="product-price">
-                            <p>RM 100</p>
-                        </div>
-                    </a>
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="1">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
-                </div>
-
-                <div class="products-container">
-                    <a href="#">
-                        <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
-                        <div class="product-name">
-                            <p>Newjeans Yearbook 22-23</p>
-                        </div>
-                        <div class="product-price">
-                            <p>RM 100</p>
-                        </div>
-                    </a>
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="1">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
-                </div>
-
-                <div class="products-container">
-                    <a href="#">
-                        <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
-                        <div class="product-name">
-                            <p>Newjeans Yearbook 22-23</p>
-                        </div>
-                        <div class="product-price">
-                            <p>RM 100</p>
-                        </div>
-                    </a>
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="1">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
-                </div>
-
-                <div class="products-container">
-                    <a href="#">
-                        <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
-                        <div class="product-name">
-                            <p>Newjeans Yearbook 22-23</p>
-                        </div>
-                        <div class="product-price">
-                            <p>RM 100</p>
-                        </div>
-                    </a>
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="1">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
-                </div>
-
-                <div class="products-container">
-                    <a href="#">
-                        <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
-                        <div class="product-name">
-                            <p>Newjeans Yearbook 22-23</p>
-                        </div>
-                        <div class="product-price">
-                            <p>RM 100</p>
-                        </div>
-                    </a>
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="1">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
-                </div>
-
+                @foreach($products as $product)
+                    <div class="products-container">
+                        <a href="#">
+                            <img src="{{ asset($product->img_album) }}" alt="{{ $product->name }}">
+                            <div class="product-name">
+                                <p>{{ $product->name }}</p>
+                            </div>
+                            <div class="product-price">
+                                <p>RM {{ number_format($product->price, 2) }}</p>
+                            </div>
+                        </a>
+                        <form action="#" method="POST">
+                            @csrf
+                            <input type="hidden" name="productId" value="{{ $product->id }}">
+                            <input type="hidden" name="type" value="add">
+                            <input type="hidden" name="quantity" value="1">
+                            <input type="hidden" name="return_url" value="#">
+                            <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
+                        </form>
+                    </div>
+                @endforeach
             </div>
 
             <img src="{{ asset('picture/home/next.png') }}" alt="Next Button" id="next-button">
