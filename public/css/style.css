@@ -228,7 +228,7 @@ nav a:hover {
 article{
 	padding: 50px;
 	/* To prevent the content to stick tightly to the side in order to have a better user experience in reading*/
-	padding-top: 125px;
+	padding-top: 160px;
 	/* Make space for header */
 }
 
