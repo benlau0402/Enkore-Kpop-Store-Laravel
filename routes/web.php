@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -36,9 +38,38 @@ Route::get('/contactus', function () {
     return view('contactus');
 })->name('contactus');
 
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
+Route::middleware(['auth'])->group(function () {
+
+    // GET: Show the profile form
+    Route::get('/profile', function () {
+        // Retrieve the currently authenticated user
+        $user = Auth::user();
+        
+        // Pass the user to the Blade view
+        return view('profile', compact('user'));
+    })->name('profile');
+
+    // POST: Handle the profile update
+    Route::post('/profile', function (Request $request) {
+        // Retrieve the currently authenticated user
+        $user = Auth::user();
+
+        // Validate incoming data
+        $validatedData = $request->validate([
+            'name'    => 'required|string|max:255',
+            'email'   => 'required|email',
+            'phone'   => 'required|numeric',
+            'address' => 'required|string',
+        ]);
+
+        // Update user fields
+        $user->update($validatedData);
+
+        // Redirect back with a success message
+        return redirect()->route('profile')->with('success', 'Profile updated successfully!');
+    })->name('profile.update');
+
+});
 
 Route::get('/purchase', function () {
     return view('purchase');
