@@ -53,8 +53,41 @@
                             <input name="address" type="text" value="{{ old('address', $user->address) }}">
                         </td>
                     </tr>
+
+                    {{-- Password Section --}}
+                    <br>
+                    <br>
+                    <tr>
+                        <td colspan="2" style="padding-top: 20px;">
+                            <h3 style="margin-bottom: 10px;">Change Password (Optional)</h3>
+                            <p style="color: #555; font-size: 0.9em; margin-bottom: 10px;">
+                                If you do not wish to change your password, leave these fields blank.
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Current Password:</td>
+                        <td>
+                            <input name="current_password" type="password">
+                            {{-- never display the hashed password; user re-enters it here. --}}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>New Password:</td>
+                        <td>
+                            <input name="new_password" type="password">
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Confirm New Password:</td>
+                        <td>
+                            <input name="new_password_confirmation" type="password">
+                        </td>
+                    </tr>
                 </table>
-                <button type="submit">Update</button>
+                <button type="submit" style="margin-top: 15px;">Update</button>
             </form>
         </div>
     </div>
