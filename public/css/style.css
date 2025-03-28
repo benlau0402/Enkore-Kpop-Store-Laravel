@@ -1025,3 +1025,14 @@ button:hover {
     margin-top: 10px;
 }
 
+.drop-down-menu ul li a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.drop-down-menu ul li a:hover {
+color: white;
+}
+

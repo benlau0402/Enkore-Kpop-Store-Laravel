@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\UserController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -22,7 +23,22 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard'); // Create a 'dashboard.blade.php' view
     })->name('dashboard')->middleware('role:admin'); // Only admins can access
+
+    Route::get('/shipping-management', function () {
+        return view('shipping-management'); // Create a 'shipping-management.blade.php' view
+    })->name('shipping-management')->middleware('role:admin'); // Only admins can access
+
+    Route::get('/inventory-management', function () {
+        return view('inventory-management'); // Create a 'inventory-management.blade.php' view
+    })->name('inventory-management')->middleware('role:admin'); // Only admins can access
+
+    // Updated user-management route to use UserController
+    Route::get('/user-management', [UserController::class, 'index'])->name('user-management')->middleware('role:admin'); // Only admins can access
 });
+
+Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search');
+Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
+Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
 Route::get('/aboutus', function () {
     return view('aboutus');

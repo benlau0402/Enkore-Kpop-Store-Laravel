@@ -56,36 +56,46 @@
           </button>
         </form>
       </div>
-
-      <div class="nav-sec3">
-        <ul>
-          <li>
-            @auth
-              <div class="dropdown">
-                <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
-                <div class="drop-down-menu" style="top: 65%; left: 0%;">
-                  <ul>
-                    <li><a href="{{ route('profile') }}">My account</a></li>
-                    <li><a href="{{ route('purchase') }}">My purchase</a></li>
-                    <li>
-                      <form method="POST" action="{{ route('logout') }}" style="display: flex;">
-                        @csrf
-                        <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
-                          Log Out
-                        </button>
-                      </form>
-                    </li>
-                  </ul>
+        
+        <div class="nav-sec3">
+          <ul>
+            <li>
+              @auth
+                <div class="dropdown">
+                    <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
+                    <div class="drop-down-menu" style="top: 65%; left: 0%; width: 30vw; background-color: #60b3d1;">
+                        <ul class="space-y-1 mt-3">
+                            <li><a href="{{ route('profile') }}">My account</a></li>
+                            <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                            <li><a href="{{ route('purchase') }}">My purchase</a></li>
+                            <li>
+                                <!-- Authentication -->
+                                <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                                    @csrf
+                                    <a href="{{ route('logout') }}" 
+                                      onclick="event.preventDefault(); this.closest('form').submit();" 
+                                      style="cursor: pointer;">
+                                        Log Out
+                                    </a>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-              </div>
-            @else
-              <a href="{{ route('login') }}">
-                <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
-              </a>
-            @endauth
-          </li>
-        </ul>
-      </div>
+              @else
+                <div class="dropdown">
+                    <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
+                    <div class="drop-down-menu" style="top: 65%; left: 0%; background-color: #60b3d1;">
+                        <ul>
+                            <li><a href="{{ route('login') }}">Login</a></li>
+                            <li><a href="{{ route('register') }}">Register</a></li>
+                        </ul>
+                    </div>
+                </div>
+              @endauth
+            </li>
+          </ul>
+        </div>
 
       <div class="nav-sec4">
         <a href="{{ route('cart') }}">
