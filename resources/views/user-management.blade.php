@@ -35,7 +35,7 @@
                               <th>Email</th>
                               <th>Phone</th>
                               <th>Address</th>
-                              <th>Role</th>
+                              <th>Actions</th>
                           </tr>
                       </thead>
                         <tbody>
@@ -113,7 +113,7 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Phone</th>
-                        <th>Role</th>
+                        <th>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
