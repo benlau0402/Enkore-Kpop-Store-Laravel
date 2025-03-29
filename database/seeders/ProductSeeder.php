@@ -101,7 +101,7 @@ class ProductSeeder extends Seeder
                 'price' => 130,
                 'quantity' => 50,
                 'img_album' => 'picture/newjeans/newjeans/album.jpg',
-                'img_desc' => 'picture/newjeans/newjeans/product-desc.jpg',
+                'img_desc' => 'picture/newjeans/newjeans/product-desc.jpeg',
                 'img_group' => 'picture/newjeans/group-photo.jpg',
                 'category' => '3',
             ],
