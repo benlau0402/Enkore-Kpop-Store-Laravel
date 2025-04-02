@@ -18,6 +18,7 @@ class CreateOrderProductsTable extends Migration
             $table->foreignId('order_id')->constrained()->onDelete('cascade');
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
             $table->integer('quantity');
+            $table->integer('price');
             $table->timestamps();
         });
     }
@@ -29,6 +30,6 @@ class CreateOrderProductsTable extends Migration
      */
     public function down()
     {
-        //
+        Schema::dropIfExists('orders'); // Added rollback logic
     }
 }
