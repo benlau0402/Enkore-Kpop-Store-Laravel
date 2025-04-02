@@ -4,17 +4,19 @@
     <div class="pd-con">
         <div class="pd-sec1">
             <div class="pd-sec1-sub1">
-                <img src="picture/newjeans/newjeans yearbook 22-23/album.jpg" alt="##">
+                {{-- Main product image --}}
+                <img src="{{ asset($product->img_album) }}" alt="{{ $product->name }}">            
             </div>
 
             <div class="pd-sec1-sub2">
-                <h1>Newjeans</h1>
+                <h1>{{ $product->name }}</h1>
                 <span class="price">
-                    <h2 class>RM 100</h2>
+                    <h2>RM {{ number_format($product->price, 2) }}</h2>
                 </span>
-                <form action='backend/cart_update.php' method='POST'>
-                    <!-- to post needed details to cart_update.php-->
-                    <input type='hidden' name='productId' value='1'>
+                <form action='#' method='POST'>
+                    <!-- to post needed details to cart.blade.php-->
+                     @csrf
+                    <input type='hidden' name='productId' value='{{ $product->id }}'>
                     <input type='hidden' name='type' value='add'>
                     <input type='hidden' name='return_url' value='#'>
                     <input type='number' class='pd-quantity' min='1' max="10">
@@ -26,15 +28,17 @@
         <div class="pd-sec2">
             <div class="pd-desc">
                 <div class="pd-sec2-sub1">
-                    <img src="picture/newjeans/newjeans yearbook 22-23/product-desc.jpg" alt="##">
+                    @if($product->img_desc)
+                        <img src="{{ asset($product->img_desc) }}" alt="{{ $product->name }} Details">
+                    @endif                
                 </div>
 
                 <div class="pd-sec2-sub2">
                     <p>*Out box is to only protect contents inside therefore out box damage cannot be a reason for a return or exchange. Please take an un-boxing video in case of defective or missing contents inside.</p>
                     <br>
-                    <p>NewJeans Yearbook 22-23</p>
+                    <p>{{ $product->name }}</p>
                     <br>
-                    <p>[Release date : Nov 10th, 2022]</p>
+                    <p>[Release date: {{ $product->release_date ?? 'N/A' }}]</p>
                     <br>
                     <p>[Album Information & Contents]</p>
                     <ul>

@@ -30,7 +30,7 @@
             @foreach($products as $product)
                 <div class="products-container">
                     <!-- Product link/details -->
-                    <a href="#">
+                    <a href="{{ route('product.show', $product->id) }}">
                         <!-- Use the product's image field here -->
                         <img 
                             src="{{ asset($product->img_album) }}" 

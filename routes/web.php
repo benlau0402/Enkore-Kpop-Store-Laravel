@@ -30,9 +30,8 @@ Route::get('/aboutus', function () {
     return view('aboutus');
 })->name('aboutus');
 
-// Route::get('/products', function () {
-//     return view('products');
-// })->name('products');
+// Route for product details
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('product.show');
 
 Route::get('/contactus', function () {
     return view('contactus');

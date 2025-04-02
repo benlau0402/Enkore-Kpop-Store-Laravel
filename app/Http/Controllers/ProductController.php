@@ -22,4 +22,13 @@ class ProductController extends Controller
         $products = Product::inRandomOrder()->take(8)->get();
         return view('homepage', compact('products'));
     }
+
+    public function show($id)
+    {
+        // Retrieve product by ID (throws 404 if not found)
+        $product = Product::findOrFail($id);
+
+        // Return a 'product' view, passing the product data
+        return view('product', compact('product'));
+    }
 }

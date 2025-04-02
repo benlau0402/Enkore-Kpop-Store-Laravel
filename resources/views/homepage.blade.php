@@ -27,7 +27,8 @@
             <div class="product-con">
                 @foreach($products as $product)
                     <div class="products-container">
-                        <a href="#">
+                        <!-- Link to the product detail page -->
+                        <a href="{{ route('product.show', $product->id) }}">
                             <img src="{{ asset($product->img_album) }}" alt="{{ $product->name }}">
                             <div class="product-name">
                                 <p>{{ $product->name }}</p>
