@@ -37,14 +37,6 @@
                                 <p>RM {{ number_format($product->price, 2) }}</p>
                             </div>
                         </a>
-                        <form action="#" method="POST">
-                            @csrf
-                            <input type="hidden" name="productId" value="{{ $product->id }}">
-                            <input type="hidden" name="type" value="add">
-                            <input type="hidden" name="quantity" value="1">
-                            <input type="hidden" name="return_url" value="#">
-                            <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                        </form>
                     </div>
                 @endforeach
             </div>
