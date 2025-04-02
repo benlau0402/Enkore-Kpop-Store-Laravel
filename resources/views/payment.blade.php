@@ -1,7 +1,8 @@
 <x-header />
 <article>
     <div class="payment-con">
-        <form method='POST'>
+        <form method='POST' action="{{ route('payment.update', ['orderId' => $order->id]) }}">
+            @csrf
             <div class="payment-con-sec1">
                 <h1>Delivery</h1>
                 <input class="name" type="text" placeholder="Name" required="required">
