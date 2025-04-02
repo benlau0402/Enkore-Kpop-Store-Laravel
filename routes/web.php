@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Order;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -104,9 +106,7 @@ Route::middleware(['auth'])->group(function () {
 
 });
 
-Route::get('/purchase', function () {
-    return view('purchase');
-})->name('purchase');
+Route::get('/purchase', [OrderController::class, 'purchaseHistory'])->name('purchase');
 
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 
@@ -118,8 +118,8 @@ Route::get('/autocomplete', [SearchController::class, 'searchAutoComplete'])->na
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
 Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
-Route::get('/cart/remove/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
-Route::post('/cart/order', [CartController::class, 'placeOrder'])->name('cart.order');
+// Route::delete('/cart/remove/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/order', [CartController::class, 'order'])->name('cart.order');
 
 Route::get('/product', function () {
     return view('product');
@@ -129,8 +129,12 @@ Route::get('/product', function () {
 //     return view('dashboard');
 // })->middleware(['auth'])->name('dashboard');
 
-Route::get('/payment', function () {
-    return view('payment');
+Route::get('/payment/{orderId}', function ($orderId) {
+    $order = Order::find($orderId);
+
+    return view('payment', compact('order'));
 })->name('payment');
+
+Route::post('/payment/{orderId}', [OrderController::class, 'updatePaymentStatus'])->name('payment.update');
 
 require __DIR__.'/auth.php';
