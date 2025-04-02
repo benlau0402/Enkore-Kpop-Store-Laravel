@@ -1,22 +1,27 @@
 <x-header />
 
 @php
-    $cart = [
-        ['product_id' => 1, 'product_name' => 'Laptop XYZ', 'price' => 2500, 'quantity' => 1, 'image' => 'picture/lesserafim/easy/chaewon.jpeg'],
-        ['product_id' => 2, 'product_name' => 'Wireless Mouse', 'price' => 50, 'quantity' => 2, 'image' => 'picture/lesserafim/easy/chaewon.jpeg'],
-    ];
-
     $total = array_sum(array_map(function($item) { return $item['price'] * $item['quantity']; }, $cart));
 @endphp
 
 <article id="cart-container">
     <div class="cart-con">
-        <h1>Shopping Cart</h1>
-
         @if(count($cart) > 0)
+        
+        <h1>Shopping Cart</h1>
+            
+            
             <form action="{{ route('cart.update') }}" method="post">
                 @csrf
+                @foreach($cart as $item)
+                    <input type="hidden" name="cartIds[]" value="{{ $item['productId'] }}">
+                @endforeach
+                
                 <x-cart-table :items="$cart" :total="$total" :isCart="true" />
+
+                <div class="button">
+                    <button type="submit" >Update Cart</button>
+                </div>
             </form>
 
             <form action="{{ route('cart.order') }}" method="post" class="button">
