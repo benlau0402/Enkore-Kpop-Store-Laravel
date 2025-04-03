@@ -94,25 +94,12 @@ class CartController extends Controller
     {
         // Get the cart from the session
         $cart = Session::get('cart', []);
-            // Loop through each item in the cart and update the product quantity in the database
-        foreach ($cart as $item) {
-            // Find the product by its ID
-            $product = Product::find($item['productId']);
-
-            if ($product) {
-                // Subtract the quantity of the product based on the cart quantity
-                $product->quantity -= $item['quantity'];
-
-                // Save the updated quantity back to the database
-                $product->save();
-            }
-        }
-
+    
         // Calculate total price
         $totalPrice = array_sum(array_map(function ($item) {
             return $item['price'] * $item['quantity'];
         }, $cart));
-
+    
         // Create new order
         $order = Order::create([
             'user_id' => Auth::id(), // Ensure user is logged in
@@ -120,16 +107,17 @@ class CartController extends Controller
             'paymentStatus' => 'Pending',
             'shipmentStatus' => 'Processing',
         ]);
-
+    
         // Save order items & deduct stock
         foreach ($cart as $item) {
+            // Save order product entry
             OrderProduct::create([
                 'order_id' => $order->id,
                 'product_id' => $item['productId'],
                 'quantity' => $item['quantity'],
                 'price' => $item['price'],
             ]);
-
+    
             // Deduct stock from product
             $product = Product::find($item['productId']);
             if ($product) {
@@ -137,10 +125,12 @@ class CartController extends Controller
                 $product->save();
             }
         }
-
+    
+        // Clear the cart session
         Session::forget('cart');
-
-        return redirect()->route('payment', ['orderId'=> $order->id])->with('success', 'Order placed successfully');
+    
+        return redirect()->route('payment', ['orderId' => $order->id])->with('success', 'Order placed successfully');
     }
+    
 }
 

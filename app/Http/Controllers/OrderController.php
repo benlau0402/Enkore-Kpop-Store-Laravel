@@ -21,7 +21,7 @@ class OrderController extends Controller
             'cvv' => 'required|string',
         ]);
 
-        $order->paymentStatus = 'paid';
+        $order->paymentStatus = 'Paid';
         // Update the payment status of the order
         $order->save();  // Save the changes
 
