@@ -113,12 +113,10 @@ Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('search', [SearchController::class, 'searchProducts'])->name('search');
 Route::get('/autocomplete', [SearchController::class, 'searchAutoComplete'])->name('searchprodectajax');
 
-
 // Cart
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
 Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
-// Route::delete('/cart/remove/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
 Route::post('/cart/order', [CartController::class, 'order'])->name('cart.order');
 
 Route::get('/product', function () {
