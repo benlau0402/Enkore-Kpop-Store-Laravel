@@ -6,31 +6,36 @@
 
 <article id="cart-container">
     <div class="cart-con">
-        @if(count($cart) > 0)
-        
-        <h1>Shopping Cart</h1>
+        @if(Auth::check())
+            @if(count($cart) > 0)
             
-            
-            <form action="{{ route('cart.update') }}" method="post">
-                @csrf
-                @foreach($cart as $item)
-                    <input type="hidden" name="cartIds[]" value="{{ $item['productId'] }}">
-                @endforeach
+            <h1>Shopping Cart</h1>
                 
-                <x-cart-table :items="$cart" :total="$total" :isCart="true" />
+                
+                <form action="{{ route('cart.update') }}" method="post">
+                    @csrf
+                    @foreach($cart as $item)
+                        <input type="hidden" name="cartIds[]" value="{{ $item['productId'] }}">
+                    @endforeach
+                    
+                    <x-cart-table :items="$cart" :total="$total" :isCart="true" />
 
-                <div class="button">
-                    <button type="submit" >Update Cart</button>
-                </div>
-            </form>
+                    <div class="button">
+                        <button type="submit" >Update Cart</button>
+                    </div>
+                </form>
 
-            <form action="{{ route('cart.order') }}" method="post" class="button">
-                @csrf
-                <button type="submit" >Place Order</button>
-            </form>
+                <form action="{{ route('cart.order') }}" method="post" class="button">
+                    @csrf
+                    <button type="submit" >Place Order</button>
+                </form>
+            @else
+                <h2>Your shopping cart is empty.</h2>
+            @endif
         @else
-            <h2>Your shopping cart is empty.</h2>
+            <h1><a href="{{ route('login') }}">Log in to access your cart.</h1></a>
         @endif
+        
     </div>
 </article>
 
