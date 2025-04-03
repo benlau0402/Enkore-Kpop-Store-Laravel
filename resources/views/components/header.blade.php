@@ -60,39 +60,42 @@
         <div class="nav-sec3">
           <ul>
             <li>
-              @auth
-                <div class="dropdown">
-                    <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
-                    <div class="drop-down-menu" style="top: 65%; left: 0%; width: 30vw; background-color: #60b3d1;">
-                        <ul class="space-y-1 mt-3">
-                            <li><a href="{{ route('profile') }}">My account</a></li>
-                            <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                            <li><a href="{{ route('purchase') }}">My purchase</a></li>
-                            <li>
-                                <!-- Authentication -->
-                                <form method="POST" action="{{ route('logout') }}" style="display: inline;">
-                                    @csrf
-                                    <a href="{{ route('logout') }}" 
-                                      onclick="event.preventDefault(); this.closest('form').submit();" 
-                                      style="cursor: pointer;">
-                                        Log Out
-                                    </a>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-              @else
-                <div class="dropdown">
-                    <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
-                    <div class="drop-down-menu" style="top: 65%; left: 0%; background-color: #60b3d1;">
-                        <ul>
-                            <li><a href="{{ route('login') }}">Login</a></li>
-                            <li><a href="{{ route('register') }}">Register</a></li>
-                        </ul>
-                    </div>
-                </div>
-              @endauth
+                                                       <!-- Updated dropdown menu for authenticated users -->
+                            @auth
+                            <div class="dropdown">
+                                <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
+                                <div class="drop-down-menu" style="top: 65%; left: 0%; width: 30vw; background-color: #60b3d1;">
+                                    <ul class="space-y-1 mt-3">
+                                        <li><a href="{{ route('profile') }}">My account</a></li>
+                                        @if(Auth::user()->role === 'admin') <!-- Check if the user is an admin -->
+                                            <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                                        @endif
+                                        <li><a href="{{ route('purchase') }}">My purchase</a></li>
+                                        <li>
+                                            <!-- Authentication -->
+                                            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                                                @csrf
+                                                <a href="{{ route('logout') }}" 
+                                                   onclick="event.preventDefault(); this.closest('form').submit();" 
+                                                   style="cursor: pointer;">
+                                                    Log Out
+                                                </a>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            @else
+                            <div class="dropdown">
+                                <img src="{{ asset('picture/logo/login-logo.png') }}" alt="Login logo">
+                                <div class="drop-down-menu" style="top: 65%; left: 0%; background-color: #60b3d1;">
+                                    <ul>
+                                        <li><a href="{{ route('login') }}">Login</a></li>
+                                        <li><a href="{{ route('register') }}">Register</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            @endauth
             </li>
           </ul>
         </div>
