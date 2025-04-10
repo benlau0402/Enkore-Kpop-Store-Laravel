@@ -33,7 +33,11 @@
                 <h2>Your shopping cart is empty.</h2>
             @endif
         @else
-            <h1><a href="{{ route('login') }}">Log in to access your cart.</h1></a>
+            <h1>
+                <a href="{{ route('login') }}" style="color: #007bff; text-decoration: underline;">
+                    Click this link to log in to access your cart.
+                </a>
+            </h1>
         @endif
         
     </div>
