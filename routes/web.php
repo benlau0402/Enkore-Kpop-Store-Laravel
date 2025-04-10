@@ -130,9 +130,15 @@ Route::get('/product', function () {
 Route::get('/payment/{orderId}', function ($orderId) {
     $order = Order::find($orderId);
 
+    // Check if order exists and belongs to the logged-in user
+    if (!$order || $order->user_id !== Auth::id()) {
+        return redirect()->route('cart')->with('error', 'Order not found or unauthorized.');
+    }
     return view('payment', compact('order'));
 })->name('payment');
 
 Route::post('/payment/{orderId}', [OrderController::class, 'updatePaymentStatus'])->name('payment.update');
+
+Route::post('/cancelOrder/{orderId}', [OrderController::class, 'cancelOrder'])->name('order.cancel');
 
 require __DIR__.'/auth.php';
