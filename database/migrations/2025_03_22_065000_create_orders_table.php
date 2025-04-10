@@ -17,8 +17,8 @@ class CreateOrdersTable extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->decimal('total_price', 10 ,2); 
-            $table->string('paymentStatus');
-            $table->string('shipmmetStatus');
+            $table->string('paymentStatus')->default('Pending');
+            $table->string('shipmentStatus')->default('Processing');
             $table->timestamps();
         });
     }
@@ -30,6 +30,6 @@ class CreateOrdersTable extends Migration
      */
     public function down()
     {
-        //
+        Schema::dropIfExists('orders'); // Added rollback logic
     }
 }

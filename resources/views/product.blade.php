@@ -13,13 +13,11 @@
                 <span class="price">
                     <h2>RM {{ number_format($product->price, 2) }}</h2>
                 </span>
-                <form action='#' method='POST'>
+                <form action="{{ route('cart.add') }}" method='POST'>
                     <!-- to post needed details to cart.blade.php-->
-                     @csrf
+                    @csrf
                     <input type='hidden' name='productId' value='{{ $product->id }}'>
-                    <input type='hidden' name='type' value='add'>
-                    <input type='hidden' name='return_url' value='#'>
-                    <input type='number' class='pd-quantity' min='1' max="10">
+                    <input type='number' class='pd-quantity' name="quantity" min='1' value="1">
                     <button type='submit' class='btn' name='cartbtn'>Add to cart</button>
                 </form>
             </div>

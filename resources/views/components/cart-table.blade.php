@@ -13,14 +13,11 @@
                 <img src="{{ asset($item['image']) }}" width="50">
             </td>
             <td class="pd-name">
-                <p>{{ $item['product_name'] }}</p>
+                <p>{{ $item['productName'] }}</p>
             </td>
             @if ($isCart)
                 <td>
-                    <input type="number" min="1" name="quantity[]" value="{{ $item['quantity'] }}">
-                    <a href="{{ route('cart.remove', $item['product_id']) }}">
-                        <button class="remove">Remove</button>
-                    </a>
+                    <input type="number" min="0" name="quantity[]" value="{{ $item['quantity'] }}">
                 </td>
             @else
                 <td class="pd-quantity">
@@ -34,8 +31,6 @@
             <td class="pd-total-price">
                 <p>RM{{ number_format($item['price'] * $item['quantity'], 2) }}</p>
             </td>
-
-            
         </tr>
     @endforeach
 </table>
@@ -45,8 +40,4 @@
     <span class="price">RM{{ number_format($total, 2) }}</span>
 </div>
 
-@if ($isCart)
-    <div class="button">
-        <button type="submit" name="update">Update Cart</button>
-    </div>
-@endif
+

@@ -1022,7 +1022,8 @@ button:hover {
 }
 
 .payment-con button{
-    margin-top: 10px;
+    margin: 10px;
+    width: 100%;
 }
 
 .drop-down-menu ul li a {
