@@ -17,8 +17,6 @@
                     <!-- to post needed details to cart.blade.php-->
                     @csrf
                     <input type='hidden' name='productId' value='{{ $product->id }}'>
-                    <input type='hidden' name='type' value='add'>
-                    <input type='hidden' name='return_url' value='#'>
                     <input type='number' class='pd-quantity' name="quantity" min='1' value="1">
                     <button type='submit' class='btn' name='cartbtn'>Add to cart</button>
                 </form>
