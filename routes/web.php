@@ -9,6 +9,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\PaymentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ReviewController;
 use App\Models\Order;
 /*
 |--------------------------------------------------------------------------
@@ -137,5 +138,8 @@ Route::get('/product', function () {
 Route::get('/payment/{orderId}', [PaymentController::class, 'showPayment'])->name('payment');
 Route::post('/payment/{orderId}', [PaymentController::class, 'updatePaymentStatus'])->name('payment.update');
 
+// Review
+Route::post('/products/{product}/review', [ReviewController::class, 'store'])->name('review.store');
+Route::put('/review/{id}', [ReviewController::class, 'update'])->name('review.update')->middleware('auth');
 
 require __DIR__.'/auth.php';
