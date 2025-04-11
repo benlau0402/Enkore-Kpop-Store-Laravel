@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
                 'phone' => '0123456789',
                 'address' => null,
                 'password' => Hash::make('123'),
-                'role' => 'superadmin',
+                'role' => 'admin',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
