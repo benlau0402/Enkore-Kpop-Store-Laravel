@@ -17,8 +17,8 @@ class CreateOrdersTable extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->decimal('total_price', 10 ,2); 
-            $table->string('paymentStatus')->default('Pending');
-            $table->string('shipmentStatus')->default('Processing');
+            $table->string('payment_status')->default('Pending');
+            $table->string('shipment_status')->default('Processing');
             $table->timestamps();
         });
     }

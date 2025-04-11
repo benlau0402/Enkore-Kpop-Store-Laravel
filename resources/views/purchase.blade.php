@@ -19,7 +19,7 @@
                     <h2 class="text-xl font-semibold mb-2">Pending Payment</h2>
                     @php $items = []; $total = 0; @endphp
                     @foreach ($history as $order)
-                        @if($order['paymentStatus'] === 'Pending')
+                        @if($order['payment_status'] === 'Pending')
                             @foreach ($order['items'] as $item)
                                 @php
                                     $items[] = $item;
@@ -52,7 +52,7 @@
                     <h2 class="text-xl font-semibold mb-2">Waiting for Shipment</h2>
                     @php $items = []; $total = 0; @endphp
                     @foreach ($history as $order)
-                        @if($order['paymentStatus'] === 'Paid' && $order['shipmentStatus'] === 'Processing')
+                        @if($order['payment_status'] === 'Paid' && $order['shipment_status'] === 'Processing')
                             @foreach ($order['items'] as $item)
                                 @php
                                     $items[] = $item;
@@ -72,7 +72,7 @@
                     <h2 class="text-xl font-semibold mb-2">Completed Orders</h2>
                     @php $items = []; $total = 0; @endphp
                     @foreach ($history as $order)
-                        @if($order['paymentStatus'] === 'paid' && $order['shipmentStatus'] === 'completed')
+                        @if($order['payment_status'] === 'paid' && $order['shipment_status'] === 'completed')
                             @foreach ($order['items'] as $item)
                                 @php
                                     $items[] = $item;

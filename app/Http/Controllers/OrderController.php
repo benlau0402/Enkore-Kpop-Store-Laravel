@@ -1,10 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
 use App\Models\OrderProduct;
 use App\Models\Product;
+use Illuminate\Support\Facades\Session;
 
 use Illuminate\Http\Request;
 
@@ -23,7 +25,7 @@ class OrderController extends Controller
             'cvv' => 'required|string',
         ]);
 
-        $order->paymentStatus = 'Paid';
+        $order->payment_status = 'Paid';
         // Update the payment status of the order
         $order->save();  // Save the changes
 
@@ -37,14 +39,14 @@ class OrderController extends Controller
         $orders = Order::where('user_id', Auth::id())
             ->with('orderProducts.product')
             ->get();
-    
+
         // Convert orders into the required format
         $history = $orders->map(function ($order) {
             return [
                 'id' => $order->id,
                 'total' => $order->total_price,
-                'paymentStatus' => $order->paymentStatus,
-                'shipmentStatus' => $order->shipmentStatus,
+                'payment_status' => $order->payment_status,
+                'shipment_status' => $order->shipment_status,
                 'items' => $order->orderProducts->map(function ($orderProduct) {
                     return [
                         'productId' => $orderProduct->product->id ?? null,
@@ -56,29 +58,29 @@ class OrderController extends Controller
                 }),
             ];
         });
-    
+
         return view('purchase', compact('history'));
     }
-    
+
     public function cancelOrder($orderId)
     {
         // Retrieve the order for the authenticated user with status "Pending"
         $order = Order::where('user_id', Auth::id())
-                      ->where('id', $orderId)
-                      ->where('paymentStatus', 'Pending')
-                      ->with('orderProducts')
-                      ->first();
-    
+            ->where('id', $orderId)
+            ->where('payment_status', 'Pending')
+            ->with('orderProducts')
+            ->first();
+
         if (!$order) {
             return redirect()->back()->with('error', 'Order not found or cannot be cancelled.');
         }
-    
+
         // Update the order status to Cancelled and shipment status to N/A
         $order->update([
-            'paymentStatus'  => 'Cancelled',
-            'shipmentStatus' => 'N/A'
+            'payment_status'  => 'Cancelled',
+            'shipment_status' => 'N/A'
         ]);
-    
+
         // Loop through each orderProduct associated with the order and restock the products
         foreach ($order->orderProducts as $orderProduct) {
             $product = Product::find($orderProduct->product_id);
@@ -87,8 +89,7 @@ class OrderController extends Controller
                 $product->save();
             }
         }
-    
+
         return redirect()->back()->with('success', 'Order cancelled and stock updated successfully.');
     }
-    
 }
