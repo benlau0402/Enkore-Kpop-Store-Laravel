@@ -1,9 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Your existing code...
+    // Load inventory records when the DOM is ready.
     loadInventories();
 
-    // Attach event listener to edit buttons once new content is loaded.
-    // We can use event delegation on the table section.
+    // Update inventory list when rows per page is changed.
+    const rowsPerPageDropdown = document.getElementById('rowsPerPageInventory');
+    rowsPerPageDropdown.addEventListener('change', () => loadInventories());
+
+    // Listen for pagination link clicks.
+    document.addEventListener('click', handlePaginationClick);
+
+    // Search functionality for inventory search modal.
     document.getElementById('inventory-table-section').addEventListener('click', function(event) {
         const btn = event.target.closest('.open-edit');
         if (btn) {
@@ -21,8 +27,14 @@ document.addEventListener('DOMContentLoaded', () => {
             openInventoryEditForm(id, name, category, quantity, price, img_album, img_desc, img_group);
         }
     });
-});
 
+    // Add product button opens the Add Product modal and resets the form.
+    document.getElementById('addProductButton').addEventListener('click', () => {
+        resetAddProductForm();
+        removeBackdrop();
+        openModal('addInventoryModal');
+    });
+});
 
 // Load inventory records from the server via AJAX.
 function loadInventories(overrideUrl = null) {
