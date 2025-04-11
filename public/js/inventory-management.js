@@ -1,28 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Load inventory records when the DOM is ready.
+    // Your existing code...
     loadInventories();
 
-    // Update inventory list when rows per page is changed.
-    const rowsPerPageDropdown = document.getElementById('rowsPerPageInventory');
-    rowsPerPageDropdown.addEventListener('change', () => loadInventories());
+    // Attach event listener to edit buttons once new content is loaded.
+    // We can use event delegation on the table section.
+    document.getElementById('inventory-table-section').addEventListener('click', function(event) {
+        const btn = event.target.closest('.open-edit');
+        if (btn) {
+            // Read values from data attributes
+            const id         = btn.dataset.id;
+            const name       = btn.dataset.name;
+            const category   = btn.dataset.category;
+            const quantity   = btn.dataset.quantity;
+            const price      = btn.dataset.price;
+            const img_album  = btn.dataset.img_album;
+            const img_desc   = btn.dataset.img_desc;
+            const img_group  = btn.dataset.img_group;
 
-    // Listen for pagination link clicks.
-    document.addEventListener('click', handlePaginationClick);
-
-    // Search functionality for inventory search modal.
-    document.getElementById('inventorySearchButton').addEventListener('click', () => {
-        const keyword = document.getElementById('inventoryKeyword').value;
-        const filter = document.getElementById('inventoryFilter').value;
-        searchInventory(keyword, filter);
-    });
-
-    // Add product button opens the Add Product modal and resets the form.
-    document.getElementById('addProductButton').addEventListener('click', () => {
-        resetAddProductForm();
-        removeBackdrop();
-        openModal('addInventoryModal');
+            // Call the edit function with these parameters
+            openInventoryEditForm(id, name, category, quantity, price, img_album, img_desc, img_group);
+        }
     });
 });
+
 
 // Load inventory records from the server via AJAX.
 function loadInventories(overrideUrl = null) {
