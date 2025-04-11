@@ -28,6 +28,16 @@ class UserSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
+                'name' => 'SuperAdmin',
+                'email' => 'superadmin@gmail.com',
+                'phone' => '0123456789',
+                'address' => null,
+                'password' => Hash::make('123'),
+                'role' => 'superadmin',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
                 'name' => 'Ben',
                 'email' => 'ben@gmail.com',
                 'phone' => '0123456789',
