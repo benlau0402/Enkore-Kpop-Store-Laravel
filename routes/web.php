@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\InventoryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -159,5 +160,15 @@ Route::get('/payment/{orderId}', function ($orderId) {
 Route::post('/payment/{orderId}', [OrderController::class, 'updatePaymentStatus'])->name('payment.update');
 
 Route::post('/cancelOrder/{orderId}', [OrderController::class, 'cancelOrder'])->name('order.cancel');
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+    Route::get('/inventory/search', [InventoryController::class, 'search'])->name('inventory.search');
+    Route::post('/inventory/update', [InventoryController::class, 'update'])->name('inventory.update');
+    Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
+    Route::post('/inventory/store', [InventoryController::class, 'store'])->name('inventory.store');
+});
+
 
 require __DIR__.'/auth.php';
