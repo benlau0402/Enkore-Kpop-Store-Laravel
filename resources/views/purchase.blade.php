@@ -20,8 +20,6 @@
 <article>
     <div class="profile-con">
         <div class="cart-con">
-            <h1 class="text-2xl font-bold mb-4">Purchase History</h1>
-
             @if(count($history) > 0)
 
                 {{-- Tab Buttons --}}
