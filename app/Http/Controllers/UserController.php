@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -14,10 +16,43 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-        $rowsPerPage = $request->input('rowsPerPage', 10); // Default to 10 rows per page
-        $users = User::paginate($rowsPerPage);
-        return view('user-management', compact('users'));
+        // Get rowsPerPage values for each tab
+        $customerRowsPerPage = $request->input('customerRowsPerPage', 10); // Default to 10
+        $adminRowsPerPage = $request->input('adminRowsPerPage', 10); // Default to 10
+
+        // Separate queries for customers and admins with their respective rowsPerPage
+        $customers = User::where('role', 'customer')->paginate($customerRowsPerPage, ['*'], 'customerPage');
+        $admins = User::where('role', 'admin')->paginate($adminRowsPerPage, ['*'], 'adminPage');
+
+        // Pass the data to the view
+        return view('user-management', compact('customers', 'admins'));
     }
+
+    public function loadCustomers(Request $request)
+{
+    $rowsPerPage = $request->input('rowsPerPage', 10);
+    $customers = User::where('role', 'customer')->paginate($rowsPerPage);
+
+    if ($request->ajax()) {
+        return view('partials.customer-table', compact('customers'))->render();
+
+    }
+
+    return redirect()->route('user-management');
+}
+
+public function loadAdmins(Request $request)
+{
+    $rowsPerPage = $request->input('rowsPerPage', 10);
+    $admins = User::where('role', 'admin')->paginate($rowsPerPage);
+
+    if ($request->ajax()) {
+        return view('partials.admin-table', compact('admins'))->render();
+    }
+
+    return redirect()->route('user-management');
+}
+
 
     public function edit($id)
     {
@@ -27,7 +62,11 @@ class UserController extends Controller
 
     public function search(Request $request)
     {
-        $query = User::query();
+        $query = User::query()->where('name', '!=', 'SuperAdmin');
+
+        if (!$request->ajax()) {
+            return redirect()->route('user-management')->with('error', 'Invalid access.');
+        }
     
         if ($request->filter && $request->filter !== 'unfilter') {
             $query->where($request->filter, 'LIKE', '%' . $request->keyword . '%');
@@ -47,26 +86,32 @@ class UserController extends Controller
         return response()->json(['users' => $users]);
     }
 
-    public function update(Request $request)
+        public function update(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:15',
-            'address' => 'required|string|max:255',
+        // Validate the input fields
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:191',
+            'email' => 'required|email|max:191',
+            'phone' => 'required|string|max:11', // Ensure phone is exactly 11 characters
+            'address' => 'required|string|max:191',
         ]);
     
+        // If validation passes, update the user
         $user = User::findOrFail($request->id);
-        $user->update($request->only('name', 'email', 'phone', 'address'));
+        $user->update($validatedData);
     
+        // Redirect back with a success message
         return redirect()->back()->with('success', 'User updated successfully.');
     }
-    
+
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+    
+        // Perform the deletion
         $user->delete();
     
+        // Redirect back with a success message
         return redirect()->back()->with('success', 'User deleted successfully.');
     }
 }

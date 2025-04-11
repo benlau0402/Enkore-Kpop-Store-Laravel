@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use Illuminate\Support\Facades\Log;
 
 class SearchController extends Controller
 {
@@ -41,7 +42,7 @@ class SearchController extends Controller
                 return response()->json([['value' => 'No Result Found', 'id' => '']]);
             }
         } catch (\Exception $e) {
-            \Log::error('SearchAutoComplete error: ' . $e->getMessage());
+            Log::error('SearchAutoComplete error: ' . $e->getMessage());
             // Returning error message for debugging (remove error details in production)
             return response()->json(['error' => 'Server error: ' . $e->getMessage()], 500);
         }
