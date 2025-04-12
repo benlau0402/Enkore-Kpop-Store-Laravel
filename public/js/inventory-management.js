@@ -28,6 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('#inventorySearchButton')) {
+            const keyword = document.getElementById('inventoryKeyword').value;
+            const filter = document.getElementById('inventoryFilter').value;
+            searchInventory(keyword, filter);
+        }
+    });
+
     // Add product button opens the Add Product modal and resets the form.
     document.getElementById('addProductButton').addEventListener('click', () => {
         resetAddProductForm();
