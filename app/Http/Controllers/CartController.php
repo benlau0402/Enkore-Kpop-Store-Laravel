@@ -88,49 +88,6 @@ class CartController extends Controller
 
         return redirect()->route('cart')->with('success', 'Item removed from cart');
     }
-
-    // Place order
-    public function order()
-    {
-        // Get the cart from the session
-        $cart = Session::get('cart', []);
-    
-        // Calculate total price
-        $totalPrice = array_sum(array_map(function ($item) {
-            return $item['price'] * $item['quantity'];
-        }, $cart));
-    
-        // Create new order
-        $order = Order::create([
-            'user_id' => Auth::id(), // Ensure user is logged in
-            'total_price' => $totalPrice,
-            'paymentStatus' => 'Pending',
-            'shipmentStatus' => 'Processing',
-        ]);
-    
-        // Save order items & deduct stock
-        foreach ($cart as $item) {
-            // Save order product entry
-            OrderProduct::create([
-                'order_id' => $order->id,
-                'product_id' => $item['productId'],
-                'quantity' => $item['quantity'],
-                'price' => $item['price'],
-            ]);
-    
-            // Deduct stock from product
-            $product = Product::find($item['productId']);
-            if ($product) {
-                $product->quantity -= $item['quantity'];
-                $product->save();
-            }
-        }
-    
-        // Clear the cart session
-        Session::forget('cart');
-    
-        return redirect()->route('payment', ['orderId' => $order->id])->with('success', 'Order placed successfully');
-    }
     
 }
 

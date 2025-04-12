@@ -25,7 +25,7 @@
                     </div>
                 </form>
 
-                <form action="{{ route('cart.order') }}" method="post" class="button">
+                <form action="{{ route('order') }}" method="post" class="button">
                     @csrf
                     <button type="submit" >Place Order</button>
                 </form>

@@ -1,11 +1,11 @@
-<x-header/>
+<x-header />
 
 <article>
     <div class="pd-con">
         <div class="pd-sec1">
             <div class="pd-sec1-sub1">
                 {{-- Main product image --}}
-                <img src="{{ asset($product->img_album) }}" alt="{{ $product->name }}">            
+                <img src="{{ asset($product->img_album) }}" alt="{{ $product->name }}">
             </div>
 
             <div class="pd-sec1-sub2">
@@ -22,13 +22,13 @@
                 </form>
             </div>
         </div>
-    
+
         <div class="pd-sec2">
             <div class="pd-desc">
                 <div class="pd-sec2-sub1">
                     @if($product->img_desc)
-                        <img src="{{ asset($product->img_desc) }}" alt="{{ $product->name }} Details">
-                    @endif                
+                    <img src="{{ asset($product->img_desc) }}" alt="{{ $product->name }} Details">
+                    @endif
                 </div>
 
                 <div class="pd-sec2-sub2">
@@ -55,10 +55,46 @@
                         <li>Digital Code Card</li>
                         <li>Index sticker</li>
                     </ul>
+
+                    @if (Auth::check())
+                    <form action="{{ route('review.store', $product->id) }}" method="POST">
+                        @csrf
+                        <label for="rate">Rating (1-5):</label>
+                        <input type="number" name="rate" min="1" max="5" required>
+                        <br>
+                        <label for="review">Write a review:</label>
+                        <textarea name="review" rows="1"></textarea>
+
+                        <button type="submit">Submit Review</button>
+                    </form>
+                    @endif
+
+                    <h2>Product Reviews</h2>
+                    @foreach($product->reviews as $review)
+                    <div class="review-card" style="justify-items: left;">
+                        <div>
+                            <strong>{{ $review->user->name }}</strong> 
+                            <br>rated: {{ $review->rate }}/5
+                            <p>{{ $review->review }}</p>
+                        </div>
+                        @can('update', $review)
+                        <!-- Edit form for the logged-in user -->
+                        <form action="{{ route('review.update', $review->id) }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <label>Edit your review:</label>
+                            <input type="number" name="rate" value="{{ $review->rate }}" min="1" max="5" required>
+                            <textarea name="review">{{ $review->review }}</textarea>
+                            <button type="submit">Update Review</button>
+                        </form>
+                        @endcan
+                    </div>
+                    @endforeach
+
                 </div>
             </div>
         </div>
     </div>
 </article>
 
-<x-footer/>
+<x-footer />

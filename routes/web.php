@@ -5,8 +5,11 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ReviewController;
 use App\Models\Order;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
@@ -67,7 +70,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
 
-Route::get('/purchase', [OrderController::class, 'purchaseHistory'])->name('purchase');
+Route::get('/purchase', [PurchaseController::class, 'purchaseHistory'])->name('purchase');
 
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 
@@ -78,7 +81,11 @@ Route::get('/autocomplete', [SearchController::class, 'searchAutoComplete'])->na
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
 Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
-Route::post('/cart/order', [CartController::class, 'order'])->name('cart.order');
+
+// Order
+Route::post('/cart/order', [OrderController::class, 'order'])->name('order');
+Route::post('/cancelOrder/{orderId}', [OrderController::class, 'cancelOrder'])->name('order.cancel');
+
 
 Route::get('/product', function () {
     return view('product');
@@ -88,18 +95,12 @@ Route::get('/product', function () {
 //     return view('dashboard');
 // })->middleware(['auth'])->name('dashboard');
 
-Route::get('/payment/{orderId}', function ($orderId) {
-    $order = Order::find($orderId);
+// Payment
+Route::get('/payment/{orderId}', [PaymentController::class, 'showPayment'])->name('payment');
+Route::post('/payment/{orderId}', [PaymentController::class, 'updatePaymentStatus'])->name('payment.update');
 
-    // Check if order exists and belongs to the logged-in user
-    if (!$order || $order->user_id !== Auth::id()) {
-        return redirect()->route('cart')->with('error', 'Order not found or unauthorized.');
-    }
-    return view('payment', compact('order'));
-})->name('payment');
-
-Route::post('/payment/{orderId}', [OrderController::class, 'updatePaymentStatus'])->name('payment.update');
-
-Route::post('/cancelOrder/{orderId}', [OrderController::class, 'cancelOrder'])->name('order.cancel');
+// Review
+Route::post('/products/{product}/review', [ReviewController::class, 'store'])->name('review.store');
+Route::put('/review/{id}', [ReviewController::class, 'update'])->name('review.update')->middleware('auth');
 
 require __DIR__.'/auth.php';
