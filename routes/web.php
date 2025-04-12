@@ -11,6 +11,7 @@ use App\Models\Order;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\ShippingManagementController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -176,5 +177,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 });
 
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    // Display the shipping management page:
+    Route::get('/shipping-management', [ShippingManagementController::class, 'index'])->name('shipping-management');
+
+    // Handle the action of marking an order as completed:
+    Route::post('/shipping-management/{id}/complete', [ShippingManagementController::class, 'completeShipment'])->name('shipping.complete');
+});
 
 require __DIR__.'/auth.php';

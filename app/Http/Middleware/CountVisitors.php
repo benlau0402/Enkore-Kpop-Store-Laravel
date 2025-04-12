@@ -14,6 +14,14 @@ class CountVisitors
         if (!Cache::has('visitors_count')) {
             Cache::forever('visitors_count', 0);
         }
+        
+        // Check if the visitor has already been counted during this session.
+        if (!$request->session()->has('visited_homepage')) {
+            // Mark this session as visited for the homepage.
+            $request->session()->put('visited_homepage', true);
+            // Increment the visitors_count by 1.
+            Cache::increment('visitors_count', 1);
+        }
 
         // Check if the visitor has already been counted during this session.
         if (!$request->session()->has('visited_homepage')) {
