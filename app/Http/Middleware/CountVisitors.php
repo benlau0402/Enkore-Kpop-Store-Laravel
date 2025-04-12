@@ -10,13 +10,17 @@ class CountVisitors
 {
     public function handle(Request $request, Closure $next)
     {
-        // Increase the visitor count; you could use a more sophisticated approach here.
-        // This example assumes every request to the dashboard counts as a visit.
-        Cache::increment('visitors_count', 1);
-        
-        // If 'visitors_count' doesn't exist, initialize it:
+        // Initialize the visitors count if not already set.
         if (!Cache::has('visitors_count')) {
             Cache::forever('visitors_count', 0);
+        }
+        
+        // Check if the visitor has already been counted during this session.
+        if (!$request->session()->has('visited_homepage')) {
+            // Mark this session as visited for the homepage.
+            $request->session()->put('visited_homepage', true);
+            // Increment the visitors_count by 1.
+            Cache::increment('visitors_count', 1);
         }
 
         return $next($request);
