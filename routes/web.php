@@ -20,6 +20,8 @@ use App\Http\Controllers\ProfileController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/users/customer', [UserController::class, 'loadCustomers']);
+Route::get('/users/admin', [UserController::class, 'loadAdmins']);
 
 
 Route::get('/', [ProductController::class, 'bestSelling'])->name('homepage');
@@ -39,9 +41,10 @@ Route::middleware(['auth'])->group(function () {
 
     // Updated user-management route to use UserController
     Route::get('/user-management', [UserController::class, 'index'])->name('user-management')->middleware('role:admin'); // Only admins can access
+    Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search')->middleware('role:admin'); // Only admins can access
 });
 
-Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search');
+
 Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
