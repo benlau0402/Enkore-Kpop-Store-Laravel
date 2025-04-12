@@ -23,6 +23,8 @@
   </tbody>
 </table>
 
-<div class="mt-3 d-flex justify-content-end">
-  {!! $customers->withQueryString()->links('pagination::bootstrap-4') !!}
-</div>
+@if ($customers instanceof \Illuminate\Pagination\LengthAwarePaginator)
+  <div class="mt-3 d-flex justify-content-end">
+    {!! $customers->withQueryString()->links('pagination::bootstrap-4') !!}
+  </div>
+@endif

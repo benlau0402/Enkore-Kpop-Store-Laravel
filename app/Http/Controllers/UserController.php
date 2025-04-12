@@ -14,44 +14,57 @@ class UserController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function index(Request $request)
+        public function index(Request $request)
     {
         // Get rowsPerPage values for each tab
         $customerRowsPerPage = $request->input('customerRowsPerPage', 10); // Default to 10
         $adminRowsPerPage = $request->input('adminRowsPerPage', 10); // Default to 10
-
-        // Separate queries for customers and admins with their respective rowsPerPage
-        $customers = User::where('role', 'customer')->paginate($customerRowsPerPage, ['*'], 'customerPage');
-        $admins = User::where('role', 'admin')->paginate($adminRowsPerPage, ['*'], 'adminPage');
-
+    
+        // Fetch all customers if rowsPerPage is 'all', otherwise paginate
+        $customers = $customerRowsPerPage === 'all'
+            ? User::where('role', 'customer')->get()
+            : User::where('role', 'customer')->paginate($customerRowsPerPage, ['*'], 'customerPage');
+    
+        // Fetch all admins if rowsPerPage is 'all', otherwise paginate
+        $admins = $adminRowsPerPage === 'all'
+            ? User::where('role', 'admin')->get()
+            : User::where('role', 'admin')->paginate($adminRowsPerPage, ['*'], 'adminPage');
+    
         // Pass the data to the view
         return view('user-management', compact('customers', 'admins'));
     }
-
+    
     public function loadCustomers(Request $request)
-{
-    $rowsPerPage = $request->input('rowsPerPage', 10);
-    $customers = User::where('role', 'customer')->paginate($rowsPerPage);
-
-    if ($request->ajax()) {
-        return view('partials.customer-table', compact('customers'))->render();
-
+    {
+        $rowsPerPage = $request->input('rowsPerPage', 10);
+    
+        // Fetch all customers if rowsPerPage is 'all', otherwise paginate
+        $customers = $rowsPerPage === 'all'
+            ? User::where('role', 'customer')->get()
+            : User::where('role', 'customer')->paginate($rowsPerPage);
+    
+        if ($request->ajax()) {
+            return view('partials.customer-table', compact('customers'))->render();
+        }
+    
+        return redirect()->route('user-management');
     }
-
-    return redirect()->route('user-management');
-}
-
-public function loadAdmins(Request $request)
-{
-    $rowsPerPage = $request->input('rowsPerPage', 10);
-    $admins = User::where('role', 'admin')->paginate($rowsPerPage);
-
-    if ($request->ajax()) {
-        return view('partials.admin-table', compact('admins'))->render();
+    
+    public function loadAdmins(Request $request)
+    {
+        $rowsPerPage = $request->input('rowsPerPage', 10);
+    
+        // Fetch all admins if rowsPerPage is 'all', otherwise paginate
+        $admins = $rowsPerPage === 'all'
+            ? User::where('role', 'admin')->get()
+            : User::where('role', 'admin')->paginate($rowsPerPage);
+    
+        if ($request->ajax()) {
+            return view('partials.admin-table', compact('admins'))->render();
+        }
+    
+        return redirect()->route('user-management');
     }
-
-    return redirect()->route('user-management');
-}
 
 
     public function edit($id)

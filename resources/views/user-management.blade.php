@@ -28,6 +28,7 @@
             <div class="d-flex justify-content-end align-items-center">
               <label>Rows per page:</label>
               <select id="rowsPerPageCustomer" class="form-select form-select-sm ml-2" style="width: auto;">
+                <option value="all" selected>All</option>
                 <option value="5">5</option>
                 <option value="10" selected>10</option>
                 <option value="25">25</option>
@@ -42,6 +43,7 @@
             <div class="d-flex justify-content-end align-items-center">
               <label>Rows per page:</label>
               <select id="rowsPerPageAdmin" class="form-select form-select-sm ml-2" style="width: auto;">
+                <option value="all" selected>All</option>
                 <option value="5">5</option>
                 <option value="10" selected>10</option>
                 <option value="25">25</option>
