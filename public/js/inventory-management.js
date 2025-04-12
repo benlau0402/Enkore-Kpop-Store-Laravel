@@ -10,18 +10,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', handlePaginationClick);
 
     // Search functionality for inventory search modal.
-    document.getElementById('inventory-table-section').addEventListener('click', function(event) {
+    document.getElementById('inventory-table-section').addEventListener('click', function (event) {
         const btn = event.target.closest('.open-edit');
         if (btn) {
             // Read values from data attributes
-            const id         = btn.dataset.id;
-            const name       = btn.dataset.name;
-            const category   = btn.dataset.category;
-            const quantity   = btn.dataset.quantity;
-            const price      = btn.dataset.price;
-            const img_album  = btn.dataset.img_album;
-            const img_desc   = btn.dataset.img_desc;
-            const img_group  = btn.dataset.img_group;
+            const id = btn.dataset.id;
+            const name = btn.dataset.name;
+            const category = btn.dataset.category;
+            const quantity = btn.dataset.quantity;
+            const price = btn.dataset.price;
+            const img_album = btn.dataset.img_album;
+            const img_desc = btn.dataset.img_desc;
+            const img_group = btn.dataset.img_group;
 
             // Call the edit function with these parameters
             openInventoryEditForm(id, name, category, quantity, price, img_album, img_desc, img_group);
@@ -54,18 +54,18 @@ function loadInventories(overrideUrl = null) {
     fetch(overrideUrl || `/inventory?rowsPerPage=${rowsPerPage}`, {
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
-    .then(response => {
-        if (response.ok) return response.text();
-        throw new Error('Failed to load inventory data.');
-    })
-    .then(html => {
-        section.innerHTML = html;
-        removeBackdrop(); // Remove any stray backdrop after content loads.
-    })
-    .catch(error => {
-        console.error(error);
-        section.innerHTML = `<div class="text-danger text-center">Error loading inventory data.</div>`;
-    });
+        .then(response => {
+            if (response.ok) return response.text();
+            throw new Error('Failed to load inventory data.');
+        })
+        .then(html => {
+            section.innerHTML = html;
+            removeBackdrop(); // Remove any stray backdrop after content loads.
+        })
+        .catch(error => {
+            console.error(error);
+            section.innerHTML = `<div class="text-danger text-center">Error loading inventory data.</div>`;
+        });
 }
 
 // Handle pagination link clicks for the inventory table.
@@ -146,22 +146,24 @@ function loadingSpinner() {
 
 // Search inventory items based on keyword and filter.
 function searchInventory(keyword, filter) {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
     fetch(`/inventory/search?keyword=${encodeURIComponent(keyword)}&filter=${encodeURIComponent(filter)}`, {
         method: 'GET',
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
-    .then(response => response.json())
-    .then(data => {
-        const resultsDiv = document.getElementById('inventorySearchResults');
-        resultsDiv.innerHTML = '';
+        .then(response => response.json())
+        .then(data => {
+            const resultsDiv = document.getElementById('inventorySearchResults');
+            resultsDiv.innerHTML = '';
 
-        if (data.inventories && data.inventories.length > 0) {
-            let table = '<table class="table table-bordered"><thead><tr>';
-            table += '<th>Name</th><th>Category</th><th>Quantity</th><th>Price</th><th>Actions</th>';
-            table += '</tr></thead><tbody>';
+            if (data.inventories && data.inventories.length > 0) {
+                let table = '<table class="table table-bordered"><thead><tr>';
+                table += '<th>Name</th><th>Category</th><th>Quantity</th><th>Price</th><th>Actions</th>';
+                table += '</tr></thead><tbody>';
 
-            data.inventories.forEach(item => {
-                table += `<tr>
+                data.inventories.forEach(item => {
+                    table += `<tr>
                             <td>${item.name}</td>
                             <td>${item.category}</td>
                             <td>${item.quantity}</td>
@@ -178,22 +180,22 @@ function searchInventory(keyword, filter) {
                                     '${item.img_group}'
                                 )">Edit</button>
                                 <form action="/inventory/${item.id}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this inventory item?');">
-                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_token" value="${csrfToken}">
                                     <input type="hidden" name="_method" value="DELETE">
                                     <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                                 </form>
                             </td>
                           </tr>`;
-            });
+                });
 
-            table += '</tbody></table>';
-            resultsDiv.innerHTML = table;
-        } else {
-            resultsDiv.innerHTML = '<p>No inventory items found.</p>';
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        document.getElementById('inventorySearchResults').innerHTML = '<p class="text-danger">Error searching inventory items.</p>';
-    });
+                table += '</tbody></table>';
+                resultsDiv.innerHTML = table;
+            } else {
+                resultsDiv.innerHTML = '<p>No inventory items found.</p>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('inventorySearchResults').innerHTML = '<p class="text-danger">Error searching inventory items.</p>';
+        });
 }

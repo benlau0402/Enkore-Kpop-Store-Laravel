@@ -115,7 +115,7 @@ class ProductSeeder extends Seeder
                 'category' => '3',
             ],
             [
-                'name' => "NewJeans - 2024 Season's Greetings [24/7 With NEWJEANS]",
+                'name' => 'NewJeans - 2024 Seasons Greetings [24/7 With NEWJEANS]',
                 'price' => 180,
                 'quantity' => 50,
                 'img_album' => 'picture/newjeans/newjeans-2024 season_s greetings/album.jpg',
