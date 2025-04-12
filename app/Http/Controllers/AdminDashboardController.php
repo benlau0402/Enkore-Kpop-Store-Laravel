@@ -30,10 +30,13 @@ class AdminDashboardController extends Controller
         // Get all order products that belong to orders with a payment_status of "Paid"
         // using Eloquent relationships
         $paidOrderProducts = OrderProduct::with('product')
-            ->whereHas('order', function ($q) {
-                $q->where('payment_status', 'Paid');
-            })->get();
+        ->whereHas('order', function ($q) {
+            $q->where('payment_status', 'Paid')
+              ->where('shipment_status', 'Completed');
+        })->get();
+    
 
         return view('dashboard', compact('visitors', 'productsCount', 'orders', 'users', 'paidOrderProducts'));
+
     }
 }
