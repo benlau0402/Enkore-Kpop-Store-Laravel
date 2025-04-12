@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -56,70 +57,11 @@ Route::get('/contactus', function () {
 })->name('contactus');
 
 Route::middleware(['auth'])->group(function () {
+    // Show the profile
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
-    // GET: Show the profile form
-    Route::get('/profile', function () {
-        // Retrieve the currently authenticated user
-        $user = Auth::user();
-        
-        // Pass the user to the Blade view
-        return view('profile', compact('user'));
-    })->name('profile');
-
-    // POST: Handle the profile update
-    Route::post('/profile', function (Request $request) {
-        // Retrieve the currently authenticated user
-        $user = Auth::user();
-
-        // Validate incoming data
-        $validatedData = $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'required|email|max:255',
-            'phone'   => 'required|numeric|digits_between:10,15|regex:/^(\+?\d{1,3}[- ]?)?\d{10}$/',
-            'address' => 'required|string|max:255',
-            'current_password'      => 'nullable', 
-            'new_password'          => 'nullable|regex:/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/',
-            'new_password_confirmation' => 'nullable|same:new_password',
-        ]);
-
-        // Update user fields
-        $updateData = [
-            'name'    => $validatedData['name'],
-            'email'   => $validatedData['email'],
-            'phone'   => $validatedData['phone'],
-            'address' => $validatedData['address'],
-        ];
-
-        // Check if user typed current_password but left new_password blank
-        if (!empty($request->current_password) && empty($request->new_password)) {
-            return back()->withErrors([
-                'new_password' => 'You entered your current password but did not provide a new password. 
-                                   Please fill both or leave them blank.'
-            ]);
-        }
-
-        // Only update password if new_password is provided
-        if (!empty($validatedData['new_password'])) {
-            // Ensure the user has provided their current password
-            if (empty($validatedData['current_password'])) {
-                return back()->withErrors(['current_password' => 'Current password is required!']);
-            }
-
-            // Check if the current password matches the stored password
-            if (!Hash::check($validatedData['current_password'], $user->password)) {
-                return back()->withErrors(['current_password' => 'The current password is incorrect!']);
-            }
-
-            // Hash and update the new password
-            $updateData['password'] = Hash::make($validatedData['new_password']);
-        }
-
-        $user->update($updateData);
-
-        // Redirect back with a success message
-        return redirect()->route('profile')->with('success', 'Profile updated successfully!');
-    })->name('profile.update');
-
+    // Handle the profile update
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 Route::get('/purchase', [OrderController::class, 'purchaseHistory'])->name('purchase');
