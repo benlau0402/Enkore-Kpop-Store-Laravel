@@ -47,63 +47,8 @@
     </div>
 
     <script>
+        // Reference to your user-management.js script
         const csrfToken = '{{ csrf_token() }}';
         const currentUserId = '{{ auth()->user()->id }}';
-
-        document.getElementById('searchButton').addEventListener('click', function () {
-            const keyword = document.getElementById('keyword').value;
-            const filter = document.getElementById('filter').value;
-
-            fetch(`{{ route('user.search') }}?keyword=${encodeURIComponent(keyword)}&filter=${encodeURIComponent(filter)}`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Requested-With': 'XMLHttpRequest',
-                },
-            })
-            .then(response => response.json())
-            .then(data => {
-                const resultsDiv = document.getElementById('searchResults');
-                resultsDiv.innerHTML = '';
-
-                if (data.users.length > 0) {
-                    let table = '<table class="table table-bordered"><thead><tr>';
-                    table += '<th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Role</th><th>Actions</th>';
-                    table += '</tr></thead><tbody>';
-
-                                        data.users.forEach(user => {
-                        if (user.name === 'SuperAdmin') return;
-                    
-                        table += `<tr>
-                            <td>${user.name}</td>
-                            <td>${user.email}</td>
-                            <td>${user.phone ?? '-'}</td>
-                            <td>${user.address ?? '-'}</td>
-                            <td>${user.role}</td>
-                            <td>`;
-                    
-                        if (user.id != currentUserId) {
-                            table += `
-                                <button class="btn btn-sm btn-primary" onclick="openEditForm('${user.id}', '${user.name}', '${user.email}', '${user.phone ?? ''}', '${user.address ?? ''}')">✒</button>
-                                <form action="/users/${user.id}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                                    <input type="hidden" name="_token" value="${csrfToken}">
-                                    <input type="hidden" name="_method" value="DELETE">
-                                    <button type="submit" class="btn btn-sm btn-danger">🚮</button>
-                                </form>`;
-                        } else {
-                            table += `<span class="text-muted">N/A</span>`;
-                        }
-                    
-                        table += `</td></tr>`;
-                    });
-
-                    table += '</tbody></table>';
-                    resultsDiv.innerHTML = table;
-                } else {
-                    resultsDiv.innerHTML = '<p>No users found.</p>';
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        });
     </script>
 </article>

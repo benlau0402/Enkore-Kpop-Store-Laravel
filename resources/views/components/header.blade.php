@@ -66,7 +66,7 @@
                   <div class="drop-down-menu" style="top: 65%; left: 0%; width: 30vw; background-color: #60b3d1;">
                       <ul class="space-y-1 mt-3">
                           <li><a href="{{ route('profile') }}">My account</a></li>
-                          @if(Auth::user()->role === 'admin') <!-- Check if the user is an admin -->
+                          @if(Auth::user()->role === 'admin'|| Auth::user()->role === 'superadmin' || Auth::user()->role === 'staff')
                               <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
                           @endif
                           <li><a href="{{ route('purchase') }}">My purchase</a></li>

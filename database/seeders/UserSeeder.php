@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
                 'phone' => '0123456789',
                 'address' => null,
                 'password' => Hash::make('123'),
-                'role' => 'admin',
+                'role' => 'superadmin',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -47,11 +47,20 @@ class UserSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'name' => 'Ali',
+                'email' => 'ali@gmail.com',
+                'phone' => '0123456789',
+                'address' => 'Kota Kinabalu, Sabah',
+                'password' => Hash::make('123'),
+                'role' => 'staff',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
 
-        // Insert 50 more admins
         $adminUsers = [];
-        for ($i = 1; $i <= 50; $i++) {
+        for ($i = 1; $i <= 10; $i++) {
             $adminUsers[] = [
                 'name' => 'Admin' . $i,
                 'email' => 'admin' . $i . '@gmail.com',
@@ -65,7 +74,21 @@ class UserSeeder extends Seeder
         }
         User::insert($adminUsers);
 
-        // Insert 50 more customers
+        $staffUsers = [];
+        for ($i = 1; $i <= 10; $i++) {
+            $staffUsers[] = [
+                'name' => 'Staff' . $i,
+                'email' => 'staff' . $i . '@gmail.com',
+                'phone' => '012345678' . $i,
+                'address' => 'Staff Address ' . $i,
+                'password' => Hash::make('123'),
+                'role' => 'staff',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        User::insert($staffUsers);
+
         $customerUsers = [];
         for ($i = 1; $i <= 50; $i++) {
             $customerUsers[] = [

@@ -22,15 +22,18 @@ class InventoryController extends Controller
         $rowsPerPage = $request->query('rowsPerPage', 10);
     
         if ($rowsPerPage === 'all') {
-            // Return all products
             $products = Product::orderBy('id', 'desc')->get();
         } else {
-            // Paginate using the provided rows per page
             $products = Product::orderBy('id', 'desc')->paginate($rowsPerPage);
         }
     
-        // Return the partial view (adjust the path if you're using a partials folder)
-        return view('partials.inventory-table', compact('products'));
+        // If the request is AJAX, return only the table partial
+        if ($request->ajax()) {
+            return view('partials.inventory-table', compact('products'));
+        }
+    
+        // Otherwise, return the full inventory-management view with $products
+        return view('inventory-management', compact('products'));
     }
     
     
