@@ -30,12 +30,7 @@ Route::get('/user-management/staff', [UserController::class, 'loadStaffs']);
 Route::get('/', [ProductController::class, 'bestSelling'])->name('homepage');
 
 Route::middleware(['auth'])->group(function () {
-    Route::middleware('role:superadmin,admin,staff')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboard');
-        })->name('dashboard');
-        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-
+    Route::middleware('can:isAdminOrStaff')->group(function () {
         Route::get('/shipping-management', function () {
             return view('shipping-management');
         })->name('shipping-management');
@@ -53,7 +48,12 @@ Route::middleware(['auth'])->group(function () {
     });
 
     // Routes for superadmin and admin roles
-    Route::middleware('role:superadmin,admin')->group(function () {
+    Route::middleware('can:isSuperAdminOrAdmin')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('dashboard');
+        })->name('dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
         Route::get('/user-management', [UserController::class, 'index'])->name('user-management');
         Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search');
         Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
