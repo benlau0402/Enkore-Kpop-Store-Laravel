@@ -1,5 +1,4 @@
 <?php
-// filepath: d:\Utar\Degree\Year_3\s2\AW\a\kpop\AWAD_ASGM\app\Http\Middleware\CheckRole.php
 
 namespace App\Http\Middleware;
 
@@ -8,9 +7,9 @@ use Illuminate\Support\Facades\Auth;
 
 class CheckRole
 {
-    public function handle($request, Closure $next, $role)
+    public function handle($request, Closure $next, ...$roles)
     {
-        if (Auth::check() && Auth::user()->role !== $role) {
+        if (Auth::check() && !in_array(Auth::user()->role, $roles)) {
             return redirect()->route('homepage'); // Redirect if the role doesn't match
         }
 

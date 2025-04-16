@@ -25,33 +25,67 @@ use App\Http\Controllers\ShippingManagementController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/users/customer', [UserController::class, 'loadCustomers']);
-Route::get('/users/admin', [UserController::class, 'loadAdmins']);
+Route::get('/user-management/customer', [UserController::class, 'loadCustomers']);
+Route::get('/user-management/admin', [UserController::class, 'loadAdmins']);
+Route::get('/user-management/staff', [UserController::class, 'loadStaffs']);
 
 
 Route::get('/', [ProductController::class, 'bestSelling'])->name('homepage');
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard'); // Create a 'dashboard.blade.php' view
-    })->name('dashboard')->middleware('role:admin'); // Only admins can access
+    Route::middleware('can:isAdminOrStaff')->group(function () {
+        Route::get('/shipping-management', function () {
+            return view('shipping-management');
+        })->name('shipping-management');
+        Route::get('/shipping-management', [ShippingManagementController::class, 'index'])->name('shipping-management');
+        Route::post('/shipping-management/{id}/complete', [ShippingManagementController::class, 'completeShipment'])->name('shipping.complete');
 
-    Route::get('/shipping-management', function () {
-        return view('shipping-management'); // Create a 'shipping-management.blade.php' view
-    })->name('shipping-management')->middleware('role:admin'); // Only admins can access
+        Route::get('/inventory-management', function () {
+            return view('inventory-management');
+        })->name('inventory-management');
+        Route::get('/inventory-management', [InventoryController::class, 'index'])->name('inventory-management');
+        Route::get('/inventory/search', [InventoryController::class, 'search'])->name('inventory.search');
+        Route::post('/inventory/update', [InventoryController::class, 'update'])->name('inventory.update');
+        Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
+        Route::post('/inventory/store', [InventoryController::class, 'store'])->name('inventory.store');
+    });
 
-    Route::get('/inventory-management', function () {
-        return view('inventory-management'); // Create a 'inventory-management.blade.php' view
-    })->name('inventory-management')->middleware('role:admin'); // Only admins can access
+    // Routes for superadmin and admin roles
+    Route::middleware('can:isSuperAdminOrAdmin')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('dashboard');
+        })->name('dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-    // Updated user-management route to use UserController
-    Route::get('/user-management', [UserController::class, 'index'])->name('user-management')->middleware('role:admin'); // Only admins can access
-    Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search')->middleware('role:admin'); // Only admins can access
+        Route::get('/user-management', [UserController::class, 'index'])->name('user-management');
+        Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search');
+        Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
+        Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    });
 });
 
+// Route::middleware(['auth', 'role:superadmin,admin,staff'])->group(function () {
+//     Route::get('/dashboard', function () {
+//         return view('dashboard');
+//     })->name('dashboard');
 
-Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
-Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+//     Route::get('/shipping-management', function () {
+//         return view('shipping-management');
+//     })->name('shipping-management');
+
+//     Route::get('/inventory-management', function () {
+//         return view('inventory-management');
+//     })->name('inventory-management');
+// });
+
+// Route::middleware(['auth', 'role:superadmin,admin'])->group(function () {
+//     Route::get('/user-management', [UserController::class, 'index'])->name('user-management');
+//     Route::get('/user-management/search', [UserController::class, 'search'])->name('user.search');
+// });
+
+
+// Route::put('/users/update', [UserController::class, 'update'])->name('users.update');
+// Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
 Route::get('/aboutus', function () {
     return view('aboutus');
@@ -106,25 +140,25 @@ Route::post('/products/{product}/review', [ReviewController::class, 'store'])->n
 Route::put('/review/{id}', [ReviewController::class, 'update'])->name('review.update')->middleware('auth');
 
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
-    Route::get('/inventory/search', [InventoryController::class, 'search'])->name('inventory.search');
-    Route::post('/inventory/update', [InventoryController::class, 'update'])->name('inventory.update');
-    Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
-    Route::post('/inventory/store', [InventoryController::class, 'store'])->name('inventory.store');
-});
+// Route::middleware(['auth'])->group(function () {
+//     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+//     Route::get('/inventory/search', [InventoryController::class, 'search'])->name('inventory.search');
+//     Route::post('/inventory/update', [InventoryController::class, 'update'])->name('inventory.update');
+//     Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
+//     Route::post('/inventory/store', [InventoryController::class, 'store'])->name('inventory.store');
+// });
 
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-});
+// Route::middleware(['auth'])->group(function () {
+//     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+// });
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    // Display the shipping management page:
-    Route::get('/shipping-management', [ShippingManagementController::class, 'index'])->name('shipping-management');
+// Route::middleware(['auth', 'role:admin'])->group(function () {
+//     // Display the shipping management page:
+//     Route::get('/shipping-management', [ShippingManagementController::class, 'index'])->name('shipping-management');
 
-    // Handle the action of marking an order as completed:
-    Route::post('/shipping-management/{id}/complete', [ShippingManagementController::class, 'completeShipment'])->name('shipping.complete');
-});
+//     // Handle the action of marking an order as completed:
+//     Route::post('/shipping-management/{id}/complete', [ShippingManagementController::class, 'completeShipment'])->name('shipping.complete');
+// });
 
 require __DIR__.'/auth.php';

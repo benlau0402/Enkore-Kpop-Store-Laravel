@@ -51,7 +51,7 @@ function loadInventories(overrideUrl = null) {
 
     section.innerHTML = loadingSpinner();
 
-    fetch(overrideUrl || `/inventory?rowsPerPage=${rowsPerPage}`, {
+    fetch(overrideUrl || `/inventory-management?rowsPerPage=${rowsPerPage}`, {
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
         .then(response => {

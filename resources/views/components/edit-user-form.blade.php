@@ -14,28 +14,39 @@
                         <label for="editUserName" class="form-label">Name</label>
                         <input type="text" class="form-control" id="editUserName" name="name" value="{{ old('name') }}" required>
                         @error('name')
-                            <span class="text-danger">{{ $message }}</span>
+                        <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="mb-3">
                         <label for="editUserEmail" class="form-label">Email</label>
                         <input type="email" class="form-control" id="editUserEmail" name="email" value="{{ old('email') }}" required>
                         @error('email')
-                            <span class="text-danger">{{ $message }}</span>
+                        <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="mb-3">
                         <label for="editUserPhone" class="form-label">Phone</label>
                         <input type="text" class="form-control" id="editUserPhone" name="phone" value="{{ old('phone') }}" required>
                         @error('phone')
-                            <span class="text-danger">{{ $message }}</span>
+                        <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-3" id="addressField">
                         <label for="editUserAddress" class="form-label">Address</label>
-                        <input type="text" class="form-control" id="editUserAddress" name="address" value="{{ old('address') }}" required>
+                        <input type="text" class="form-control" id="editUserAddress" name="address" value="{{ old('address') }}">
                         @error('address')
-                            <span class="text-danger">{{ $message }}</span>
+                        <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="mb-3" id="roleField" style="display: none;">
+                        <label for="editUserRole" class="form-label">Role</label>
+                        <select class="form-select" id="editUserRole" name="role" required>
+                            <option value="customer">Customer</option>
+                            <option value="admin">Admin</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                        @error('role')
+                        <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>

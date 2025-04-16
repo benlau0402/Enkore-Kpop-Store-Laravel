@@ -38,10 +38,8 @@
                 </div>
 
                 <!-- Inventory Table Section (AJAX loaded) -->
-                <div id="inventory-table-section" class="text-center py-4" style="position: relative; pointer-events: auto;">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
+                <div id="inventory-table-section" class="text-center py-4">
+                    @include('partials.inventory-table', ['products' => $products])
                 </div>
 
             </div>

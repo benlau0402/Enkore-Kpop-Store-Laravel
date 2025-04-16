@@ -10,6 +10,7 @@
                     </a>
                 </div>
 
+                @can('isSuperAdmin')
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                     <x-nav-link :href="route('homepage')" :active="request()->routeIs('homepage')">
@@ -40,6 +41,59 @@
                         {{ __('User Management') }}
                     </x-nav-link>
                 </div>
+                @elsecan('isAdmin')
+                <!-- Navigation Links -->
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('homepage')" :active="request()->routeIs('homepage')">
+                        {{ __('Back to Store') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('shipping-management')" :active="request()->routeIs('shipping-management')">
+                        {{ __('Shipping Management') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('inventory-management')" :active="request()->routeIs('inventory-management')">
+                        {{ __('Inventory Management') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('user-management')" :active="request()->routeIs('user-management')">
+                        {{ __('User Management') }}
+                    </x-nav-link>
+                </div>
+                @elsecan('isStaff')
+                <!-- Navigation Links -->
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('homepage')" :active="request()->routeIs('homepage')">
+                        {{ __('Back to Store') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('shipping-management')" :active="request()->routeIs('shipping-management')">
+                        {{ __('Shipping Management') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('inventory-management')" :active="request()->routeIs('inventory-management')">
+                        {{ __('Inventory Management') }}
+                    </x-nav-link>
+                </div>
+                @endcan
+
+                
             </div>
 
             <!-- Settings Dropdown -->
