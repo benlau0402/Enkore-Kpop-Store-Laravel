@@ -10,7 +10,7 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'total_price', 'paymentStatus', 'shipmentStatus'
+        'user_id', 'total_price', 'payment_status', 'shipmen_status'
     ];
 
     // Order belongs to a user

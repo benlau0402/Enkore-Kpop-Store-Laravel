@@ -20,8 +20,8 @@ class PurchaseController extends Controller
             return [
                 'id' => $order->id,
                 'total' => $order->total_price,
-                'paymentStatus' => $order->paymentStatus,
-                'shipmentStatus' => $order->shipmentStatus,
+                'payment_status' => $order->payment_status,
+                'shipment_status' => $order->shipment_status,
                 'items' => $order->orderProducts->map(function ($orderProduct) {
                     return [
                         'productId' => $orderProduct->product->id ?? null,

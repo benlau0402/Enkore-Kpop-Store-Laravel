@@ -27,8 +27,8 @@ class OrderController extends Controller
         $order = Order::create([
             'user_id' => Auth::id(), // Ensure user is logged in
             'total_price' => $totalPrice,
-            'paymentStatus' => 'Pending',
-            'shipmentStatus' => 'Processing',
+            'payment_status' => 'Pending',
+            'shipment_status' => 'Processing',
         ]);
 
         // Save order items & deduct stock
@@ -60,7 +60,7 @@ class OrderController extends Controller
         // Retrieve the order for the authenticated user with status "Pending"
         $order = Order::where('user_id', Auth::id())
             ->where('id', $orderId)
-            ->where('paymentStatus', 'Pending')
+            ->where('payment_status', 'Pending')
             ->with('orderProducts')
             ->first();
 
@@ -70,8 +70,8 @@ class OrderController extends Controller
 
         // Update the order status to Cancelled and shipment status to N/A
         $order->update([
-            'paymentStatus'  => 'Cancelled',
-            'shipmentStatus' => 'N/A'
+            'payment_status'  => 'Cancelled',
+            'shipment_status' => 'N/A'
         ]);
 
         // Loop through each orderProduct associated with the order and restock the products

@@ -41,7 +41,7 @@
                     @endphp
 
                     @foreach ($history as $order)
-                        @if($order['paymentStatus'] === 'Pending')
+                        @if($order['payment_status'] === 'Pending')
                             @php
                                 $hasPending = true;
                                 $total = 0;
@@ -86,7 +86,7 @@
                     @endphp
 
                     @foreach ($history as $order)
-                        @if($order['paymentStatus'] === 'Paid' && $order['shipmentStatus'] === 'Processing')
+                        @if($order['payment_status'] === 'Paid' && $order['shipment_status'] === 'Processing')
                             @php
                                 $hasShipment = true;
                                 $total = 0;
@@ -117,8 +117,7 @@
                     @endphp
 
                     @foreach ($history as $order)
-                        {{-- Make sure to match exact strings for paymentStatus/shipmentStatus --}}
-                        @if($order['paymentStatus'] === 'paid' && $order['shipmentStatus'] === 'completed')
+                        @if($order['payment_status'] === 'paid' && $order['shipment_status'] === 'completed')
                             @php
                                 $hasCompleted = true;
                                 $total = 0;
