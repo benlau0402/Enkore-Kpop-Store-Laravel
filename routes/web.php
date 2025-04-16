@@ -7,6 +7,7 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ReviewController;
@@ -64,29 +65,34 @@ Route::get('/contactus', function () {
     return view('contactus');
 })->name('contactus');
 
-Route::middleware(['auth'])->group(function () {
-    // Show the profile
-    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
-
-    // Handle the profile update
-    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
-});
-
-Route::get('/purchase', [PurchaseController::class, 'purchaseHistory'])->name('purchase');
-
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 
 Route::get('search', [SearchController::class, 'searchProducts'])->name('search');
 Route::get('/autocomplete', [SearchController::class, 'searchAutoComplete'])->name('searchprodectajax');
 
-// Cart
-Route::get('/cart', [CartController::class, 'index'])->name('cart');
-Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
-Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    // Show the profile
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
-// Order
-Route::post('/cart/order', [OrderController::class, 'order'])->name('order');
-Route::post('/cancelOrder/{orderId}', [OrderController::class, 'cancelOrder'])->name('order.cancel');
+    // Handle the profile update
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    // cart
+    Route::get('/cart', [CartController::class, 'index'])->name('cart');
+    Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
+    Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
+
+    // Order
+    Route::post('/cart/order', [OrderController::class, 'order'])->name('order');
+    Route::post('/cancelOrder/{orderId}', [OrderController::class, 'cancelOrder'])->name('order.cancel');
+
+    // Payment
+    Route::get('/payment/{orderId}', [PaymentController::class, 'showPayment'])->name('payment');
+    Route::post('/payment/{orderId}', [PaymentController::class, 'updatePaymentStatus'])->name('payment.update');
+
+    // Purchase
+    Route::get('/purchase', [PurchaseController::class, 'purchaseHistory'])->name('purchase');
+});
 
 
 Route::get('/product', function () {
@@ -97,14 +103,9 @@ Route::get('/product', function () {
 //     return view('dashboard');
 // })->middleware(['auth'])->name('dashboard');
 
-// Payment
-Route::get('/payment/{orderId}', [PaymentController::class, 'showPayment'])->name('payment');
-Route::post('/payment/{orderId}', [PaymentController::class, 'updatePaymentStatus'])->name('payment.update');
-
 // Review
-Route::post('/products/{product}/review', [ReviewController::class, 'store'])->name('review.store');
+Route::post('/products/{product}/review', [ReviewController::class, 'store'])-> middleware('auth') -> name('review.store');
 Route::put('/review/{id}', [ReviewController::class, 'update'])->name('review.update')->middleware('auth');
-
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
