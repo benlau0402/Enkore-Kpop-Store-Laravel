@@ -26,7 +26,7 @@
                 </div>
 
                 <!-- Inventory Table Controls -->
-                <div class="d-flex justify-content-end align-items-center mb-3">
+                <div class="d-flex justify-content-end align-items-center">
                     <label>Rows per page:</label>
                     <select id="rowsPerPageInventory" class="form-select form-select-sm ml-2" style="width: auto;">
                         <!-- Default to "All" -->

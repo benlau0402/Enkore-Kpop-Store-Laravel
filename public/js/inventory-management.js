@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Search button in the inventory search modal.
     document.addEventListener('click', function (event) {
         if (event.target.closest('#inventorySearchButton')) {
             const keyword = document.getElementById('inventoryKeyword').value;
@@ -42,7 +43,60 @@ document.addEventListener('DOMContentLoaded', () => {
         removeBackdrop();
         openModal('addInventoryModal');
     });
+
+    // Ensure the modal is displayed properly after form validation errors
+    const modal = document.getElementById('editInventoryModal');
+    if (modal && modal.classList.contains('show')) {
+        const modalInstance = new bootstrap.Modal(modal);
+        modalInstance.show(); // Show the modal again in case it's not correctly shown after a validation error
+    }
+
+    // Reopen the modal if validation errors occur
+    const modalToOpen = document.body.getAttribute('data-modal');
+    if (modalToOpen) {
+        const modalElement = document.getElementById(modalToOpen);
+        if (modalElement) {
+            // Ensure the modal is properly initialized
+            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modalInstance.show();
+
+            // Add an event listener to ensure the modal can be closed
+            modalElement.addEventListener('hidden.bs.modal', () => {
+                document.body.removeAttribute('data-modal'); // Clear the modal state
+                removeBackdrop();
+            });
+        }
+    }
 });
+
+// Utility function to close a modal by ID.
+function closeModal(modalId) {
+    const modalElement = document.getElementById(modalId);
+    if (modalElement) {
+        const modalInstance = bootstrap.Modal.getInstance(modalElement);
+        if (modalInstance) modalInstance.hide();
+    }
+    removeBackdrop(); // Ensure no leftover backdrops
+}
+
+// Utility function to open a modal by ID.
+function openModal(modalId) {
+    const modalElement = document.getElementById(modalId);
+    if (modalElement) {
+        new bootstrap.Modal(modalElement).show();
+    } else {
+        console.error(`${modalId} not found in the DOM.`);
+    }
+}
+
+// Utility function to remove any leftover modal backdrop.
+function removeBackdrop() {
+    const backdrops = document.querySelectorAll('.modal-backdrop');
+    backdrops.forEach(backdrop => backdrop.parentNode.removeChild(backdrop));
+    document.body.classList.remove('modal-open'); // Ensure the body is not in a "modal-open" state
+    document.body.style.overflow = ''; // Reset overflow style
+    document.body.style.paddingRight = ''; // Reset padding
+}
 
 // Load inventory records from the server via AJAX.
 function loadInventories(overrideUrl = null) {
@@ -54,18 +108,19 @@ function loadInventories(overrideUrl = null) {
     fetch(overrideUrl || `/inventory-management?rowsPerPage=${rowsPerPage}`, {
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
-        .then(response => {
-            if (response.ok) return response.text();
-            throw new Error('Failed to load inventory data.');
-        })
-        .then(html => {
-            section.innerHTML = html;
-            removeBackdrop(); // Remove any stray backdrop after content loads.
-        })
-        .catch(error => {
-            console.error(error);
-            section.innerHTML = `<div class="text-danger text-center">Error loading inventory data.</div>`;
-        });
+    .then(response => {
+        if (response.ok) return response.text();
+        throw new Error('Failed to load inventory data.');
+    })
+    .then(html => {
+        section.innerHTML = html;
+        // removeBackdrop();
+    })
+    .catch(error => {
+        console.error(error);
+        section.innerHTML = `<div class="text-danger text-center">Error loading inventory data.</div>`;
+        closeModal('editInventoryModal');  // Explicitly close the inventory edit modal
+    });
 }
 
 // Handle pagination link clicks for the inventory table.
@@ -87,15 +142,16 @@ function openInventoryEditForm(id, name, category, quantity, price, img_album, i
 }
 
 // Fill the edit inventory form with the provided data.
-function populateInventoryForm({ id, name, category, quantity, price, img_album, img_desc, img_group }) {
+function populateInventoryForm({ id, name, category, quantity, price, img_album, img_desc }) {
     document.getElementById('editInventoryId').value = id;
     document.getElementById('editInventoryName').value = name;
     document.getElementById('editInventoryCategory').value = category;
     document.getElementById('editInventoryQuantity').value = quantity;
     document.getElementById('editInventoryPrice').value = price;
-    document.getElementById('editInventoryImgAlbum').value = img_album || '';
-    document.getElementById('editInventoryImgDesc').value = img_desc || '';
-    document.getElementById('editInventoryImgGroup').value = img_group || '';
+
+    // File inputs cannot be pre-filled for security reasons, so we leave them empty
+    document.getElementById('editInventoryImgAlbum').value = '';
+    document.getElementById('editInventoryImgDesc').value = '';
 }
 
 // Reset the fields in the "Add Product" modal.
@@ -106,33 +162,33 @@ function resetAddProductForm() {
     document.getElementById('addInventoryPrice').value = '';
     document.getElementById('addInventoryImgAlbum').value = '';
     document.getElementById('addInventoryImgDesc').value = '';
-    document.getElementById('addInventoryImgGroup').value = '';
+    // Removed the line resetting 'addInventoryImgGroup' as it does not exist
 }
 
-// Utility function to close a modal by ID.
-function closeModal(modalId) {
-    const modalElement = document.getElementById(modalId);
-    if (modalElement) {
-        const modalInstance = bootstrap.Modal.getInstance(modalElement);
-        if (modalInstance) modalInstance.hide();
-    }
-}
+// // Utility function to close a modal by ID.
+// function closeModal(modalId) {
+//     const modalElement = document.getElementById(modalId);
+//     if (modalElement) {
+//         const modalInstance = bootstrap.Modal.getInstance(modalElement);
+//         if (modalInstance) modalInstance.hide();
+//     }
+// }
 
-// Utility function to open a modal by ID.
-function openModal(modalId) {
-    const modalElement = document.getElementById(modalId);
-    if (modalElement) {
-        new bootstrap.Modal(modalElement).show();
-    } else {
-        console.error(`${modalId} not found in the DOM.`);
-    }
-}
+// // Utility function to open a modal by ID.
+// function openModal(modalId) {
+//     const modalElement = document.getElementById(modalId);
+//     if (modalElement) {
+//         new bootstrap.Modal(modalElement).show();
+//     } else {
+//         console.error(`${modalId} not found in the DOM.`);
+//     }
+// }
 
-// Utility function to remove any leftover modal backdrop.
-function removeBackdrop() {
-    const backdrops = document.querySelectorAll('.modal-backdrop');
-    backdrops.forEach(backdrop => backdrop.parentNode.removeChild(backdrop));
-}
+// // Utility function to remove any leftover modal backdrop.
+// function removeBackdrop() {
+//     const backdrops = document.querySelectorAll('.modal-backdrop');
+//     backdrops.forEach(backdrop => backdrop.parentNode.removeChild(backdrop));
+// }
 
 // Return a loading spinner HTML snippet.
 function loadingSpinner() {

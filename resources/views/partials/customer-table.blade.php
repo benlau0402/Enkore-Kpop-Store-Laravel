@@ -16,10 +16,10 @@
       <td>{{ $customer->phone }}</td>
       <td>{{ $customer->address }}</td>
       <td>
-        <button class="btn btn-primary btn-sm" onclick="openEditForm('{{ $customer->id }}', '{{ $customer->name }}', '{{ $customer->email }}', '{{ $customer->phone }}', '{{ $customer->address }}')">✒</button>
+        <button class="btn btn-primary btn-sm" onclick="openEditForm('{{ $customer->id }}', '{{ $customer->name }}', '{{ $customer->email }}', '{{ $customer->phone }}', '{{ $customer->address }}')"> Edit </button>
         <form action="{{ route('users.destroy', $customer->id) }}" method="POST" style="display:inline;">
           @csrf @method('DELETE')
-          <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this user?')">🚮</button>
+          <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this user?')"> Delete </button>
         </form>
       </td>
     </tr>

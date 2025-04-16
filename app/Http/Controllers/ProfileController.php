@@ -31,10 +31,10 @@ class ProfileController extends Controller
 
         // Validate incoming data
         $validatedData = $request->validate([
-            'name'                      => 'required|string|max:255',
-            'email'                     => 'required|email|max:255',
+            'name'                      => 'required|string|max:191',
+            'email'                     => 'required|email|max:191',
             'phone'                     => 'required|numeric|digits_between:10,15|regex:/^(\+?\d{1,3}[- ]?)?\d{10}$/',
-            'address'                   => 'required|string|max:255',
+            'address'                   => 'required|string|max:191',
             'current_password'          => 'nullable',
             'new_password'              => 'nullable|regex:/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/',
             'new_password_confirmation' => 'required_with:new_password|same:new_password',

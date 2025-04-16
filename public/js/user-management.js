@@ -101,11 +101,11 @@ function displaySearchResults(data, csrfToken, currentUserId) {
 
             if (user.id !== currentUserId) {
                 table += `
-                    <button class="btn btn-sm btn-primary" onclick="openEditForm('${user.id}', '${user.name}', '${user.email}', '${user.phone ?? ''}', '${user.address ?? ''}', '${user.role}', '${user.role}')">✒</button>
+                    <button class="btn btn-sm btn-primary" onclick="openEditForm('${user.id}', '${user.name}', '${user.email}', '${user.phone ?? ''}', '${user.address ?? ''}', '${user.role}', '${user.role}')"> Edit </button>
                     <form action="/users/${user.id}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
                         <input type="hidden" name="_token" value="${csrfToken}">
                         <input type="hidden" name="_method" value="DELETE">
-                        <button type="submit" class="btn btn-sm btn-danger">🚮</button>
+                        <button type="submit" class="btn btn-sm btn-danger"> Delete </button>
                     </form>`;
             } else {
                 table += `<span class="text-muted">N/A</span>`;

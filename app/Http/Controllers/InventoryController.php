@@ -20,25 +20,25 @@ class InventoryController extends Controller
     public function index(Request $request)
     {
         $rowsPerPage = $request->query('rowsPerPage', 10);
-    
+
         if ($rowsPerPage === 'all') {
             $products = Product::orderBy('id', 'desc')->get();
         } else {
             $products = Product::orderBy('id', 'desc')->paginate($rowsPerPage);
         }
-    
+
         // If the request is AJAX, return only the table partial
         if ($request->ajax()) {
             return view('partials.inventory-table', compact('products'));
         }
-    
+
         // Otherwise, return the full inventory-management view with $products
         return view('inventory-management', compact('products'));
     }
-    
-    
-    
-    
+
+
+
+
 
     /**
      * Search inventory items based on a keyword and filter.
@@ -66,14 +66,14 @@ class InventoryController extends Controller
                     // If an invalid filter is provided, search on default columns.
                     $query->where(function ($q) use ($keyword) {
                         $q->where('name', 'like', "%{$keyword}%")
-                          ->orWhere('category', 'like', "%{$keyword}%");
+                            ->orWhere('category', 'like', "%{$keyword}%");
                     });
                 }
             } else {
                 // No filter provided: perform a global search on common columns.
                 $query->where(function ($q) use ($keyword) {
                     $q->where('name', 'like', "%{$keyword}%")
-                      ->orWhere('category', 'like', "%{$keyword}%");
+                        ->orWhere('category', 'like', "%{$keyword}%");
                 });
             }
         }
@@ -96,30 +96,80 @@ class InventoryController extends Controller
      */
     public function update(Request $request)
     {
-        // Validate incoming request data
+        // Validate the form inputs
         $validator = Validator::make($request->all(), [
-            'id'       => 'required|exists:products,id',
-            'name'     => 'required|string|max:255',
-            'quantity' => 'required|integer',
-            'price'    => 'required|numeric',
-            'category' => 'nullable|string|max:255',
+            'id'        => 'required|exists:products,id',
+            'name'      => 'required|string|max:191',
+            'category'  => 'required|in:1,2,3',
+            'quantity'  => 'required|integer',
+            'price'     => 'required|numeric',
+            'img_album' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'img_desc'  => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
-
+    
         if ($validator->fails()) {
             return redirect()->back()
-                             ->withErrors($validator)
-                             ->withInput();
+                ->withErrors($validator)
+                ->withInput()
+                ->with('modal', 'editInventoryModal'); // Keep the modal open
         }
-
-        // Update the product record
+    
         $product = Product::find($request->id);
-        $product->name     = $request->name;
-        $product->quantity = $request->quantity;
-        $product->price    = $request->price;
+    
+        // Check if the name already exists in the same group (category)
+        $existingProduct = Product::where('name', $request->name)
+            ->where('category', $request->category)
+            ->where('id', '!=', $request->id)
+            ->first();
+    
+        if ($existingProduct) {
+            return redirect()->back()
+                ->withErrors(['name' => 'A product with this name already exists in the selected group.'])
+                ->withInput()
+                ->with('modal', 'editInventoryModal'); // Keep the modal open
+        }
+    
+        // Update only the fields that were modified
+        $product->name = $request->name;
         $product->category = $request->category;
+        $product->quantity = $request->quantity;
+        $product->price = $request->price;
+    
+        // Determine the group based on the category
+        switch ($request->category) {
+            case '1':
+                $group = 'ikon';
+                break;
+            case '2':
+                $group = 'lesserafim';
+                break;
+            case '3':
+                $group = 'newjeans';
+                break;
+            default:
+                $group = null; // Handle unexpected categories if needed
+        }
+    
+        $productName = str_replace(' ', '-', strtolower($request->name));
+        $subfolderPath = public_path("picture/{$group}/{$productName}");
+    
+        // Handle Image Album upload
+        if ($request->hasFile('img_album')) {
+            $albumPath = "{$subfolderPath}/album.jpg";
+            $request->file('img_album')->move($subfolderPath, 'album.jpg');
+            $product->img_album = "picture/{$group}/{$productName}/album.jpg";
+        }
+    
+        // Handle Image Description upload
+        if ($request->hasFile('img_desc')) {
+            $descPath = "{$subfolderPath}/product-desc.jpg";
+            $request->file('img_desc')->move($subfolderPath, 'product-desc.jpg');
+            $product->img_desc = "picture/{$group}/{$productName}/product-desc.jpg";
+        }
+    
         $product->save();
-
-        return redirect()->back()->with('success', 'Inventory updated successfully.');
+    
+        return redirect()->back()->with('success', 'Product updated successfully.');
     }
 
     /**
@@ -131,30 +181,124 @@ class InventoryController extends Controller
     public function destroy($id)
     {
         $product = Product::find($id);
-
+    
         if ($product) {
+            // Determine the group based on the category
+            switch ($product->category) {
+                case '1':
+                    $group = 'ikon';
+                    break;
+                case '2':
+                    $group = 'lesserafim';
+                    break;
+                case '3':
+                    $group = 'newjeans';
+                    break;
+                default:
+                    $group = null; // Handle unexpected categories if needed
+            }
+    
+            // Generate the subfolder path
+            $productName = str_replace(' ', '-', strtolower($product->name));
+            $subfolderPath = public_path("picture/{$group}/{$productName}");
+    
+            // Delete the subfolder and its contents
+            if (file_exists($subfolderPath)) {
+                $this->deleteFolder($subfolderPath);
+            }
+    
+            // Delete the product from the database
             $product->delete();
+    
             return redirect()->back()->with('success', 'Inventory item deleted successfully.');
         }
-
+    
         return redirect()->back()->with('error', 'Inventory item not found.');
+    }
+    
+    // Helper function to delete a folder and its contents
+    private function deleteFolder($folderPath)
+    {
+        foreach (scandir($folderPath) as $file) {
+            if ($file === '.' || $file === '..') {
+                continue;
+            }
+    
+            $filePath = $folderPath . DIRECTORY_SEPARATOR . $file;
+            if (is_dir($filePath)) {
+                $this->deleteFolder($filePath);
+            } else {
+                unlink($filePath);
+            }
+        }
+    
+        rmdir($folderPath);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name'      => 'required|string|max:255',
-            'category'  => 'nullable|string|max:255',
+        // Validate the form inputs
+        $validator = Validator::make($request->all(), [
+            'name'      => 'required|string|max:191',
+            'category'  => 'required|in:1,2,3',
             'quantity'  => 'required|integer',
             'price'     => 'required|numeric',
-            'img_album' => 'nullable|string|max:255',
-            'img_desc'  => 'nullable|string|max:255',
-            'img_group' => 'nullable|string|max:255',
+            'img_album' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'img_desc'  => 'required|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        Product::create($request->only('name','category','quantity','price','img_album','img_desc','img_group'));
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('modal', 'addInventoryModal'); // Keep the modal open
+        }
+
+        switch ($request->category) {
+            case '1':
+                $group = 'ikon';
+                break;
+            case '2':
+                $group = 'lesserafim';
+                break;
+            case '3':
+                $group = 'newjeans';
+                break;
+            default:
+                $group = null; // Handle unexpected categories if needed
+        }
+
+        $productName = str_replace(' ', '-', strtolower($request->name));
+        $subfolderPath = public_path("picture/{$group}/{$productName}");
+
+        // Check if the subfolder already exists
+        if (file_exists($subfolderPath)) {
+            return redirect()->back()
+                ->withErrors(['name' => 'A product with this name already exists in the selected group.'])
+                ->withInput()
+                ->with('modal', 'addInventoryModal'); // Keep the modal open
+        }
+
+        // Create the subfolder
+        mkdir($subfolderPath, 0755, true);
+
+        // Save the uploaded images
+        $albumPath = "{$subfolderPath}/album.jpg";
+        $descPath = "{$subfolderPath}/product-desc.jpg";
+        $request->file('img_album')->move($subfolderPath, 'album.jpg');
+        $request->file('img_desc')->move($subfolderPath, 'product-desc.jpg');
+
+        // Save the product in the database
+        Product::create([
+            'name'      => $request->name,
+            'category'  => $request->category,
+            'quantity'  => $request->quantity,
+            'price'     => $request->price,
+            'img_album' => "picture/{$group}/{$productName}/album.jpg",
+            'img_desc'  => "picture/{$group}/{$productName}/product-desc.jpg",
+            'img_group' => "picture/{$group}/group-photo.jpg", // Group photo path
+        ]);
 
         return redirect()->back()->with('success', 'Product added successfully.');
     }
-
 }
