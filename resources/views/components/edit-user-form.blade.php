@@ -31,19 +31,19 @@
                         <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-3" id="addressField">
+                    <div class="mb-3" id="addressField" @if (old('role') === 'admin' || old('role') === 'staff') style="display: none;" @endif>
                         <label for="editUserAddress" class="form-label">Address</label>
                         <input type="text" class="form-control" id="editUserAddress" name="address" value="{{ old('address') }}">
                         @error('address')
                         <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-3" id="roleField" style="display: none;">
+                    <div class="mb-3" id="roleField" @if (old('role') === 'customer') style="display: none;" @endif>
                         <label for="editUserRole" class="form-label">Role</label>
                         <select class="form-select" id="editUserRole" name="role" required>
-                            <option value="customer">Customer</option>
-                            <option value="admin">Admin</option>
-                            <option value="staff">Staff</option>
+                            <option value="customer" @if (old('role') === 'customer') selected @endif>Customer</option>
+                            <option value="admin" @if (old('role') === 'admin') selected @endif>Admin</option>
+                            <option value="staff" @if (old('role') === 'staff') selected @endif>Staff</option>
                         </select>
                         @error('role')
                         <span class="text-danger">{{ $message }}</span>
