@@ -17,4 +17,10 @@ class Product extends Model
         'img_group'
     ];
     use HasFactory;
+    public function reviews() {
+        return $this->hasMany(Review::class);
+    }
+    public function orderProducts() {
+        return $this->hasMany(OrderProduct::class);
+    }
 }

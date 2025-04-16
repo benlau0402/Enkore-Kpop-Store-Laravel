@@ -12,54 +12,47 @@ use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-    public function updatePaymentStatus(Request $request, $orderId)
+    // Place order
+    public function order()
     {
-        // Retrieve the order
-        $order = Order::findOrFail($orderId);
+        // Get the cart from the session
+        $cart = Session::get('cart', []);
 
-        // Validate that the payment details are provided
-        $validated = $request->validate([
-            'cardNumber' => 'required|string',
-            'cardName' => 'required|string',
-            'expirationDate' => 'required|string',
-            'cvv' => 'required|string',
+        // Calculate total price
+        $totalPrice = array_sum(array_map(function ($item) {
+            return $item['price'] * $item['quantity'];
+        }, $cart));
+
+        // Create new order
+        $order = Order::create([
+            'user_id' => Auth::id(), // Ensure user is logged in
+            'total_price' => $totalPrice,
+            'payment_status' => 'Pending',
+            'shipment_status' => 'Processing',
         ]);
 
-        $order->payment_status = 'Paid';
-        // Update the payment status of the order
-        $order->save();  // Save the changes
+        // Save order items & deduct stock
+        foreach ($cart as $item) {
+            // Save order product entry
+            OrderProduct::create([
+                'order_id' => $order->id,
+                'product_id' => $item['productId'],
+                'quantity' => $item['quantity'],
+                'price' => $item['price'],
+            ]);
 
-        // Redirect with a success message
-        return redirect()->route('purchase')->with('success', 'Payment status updated successfully.');
-    }
+            // Deduct stock from product
+            $product = Product::find($item['productId']);
+            if ($product) {
+                $product->quantity -= $item['quantity'];
+                $product->save();
+            }
+        }
 
-    public function purchaseHistory()
-    {
-        // Get only paid orders of the authenticated user
-        $orders = Order::where('user_id', Auth::id())
-            ->with('orderProducts.product')
-            ->get();
+        // Clear the cart session
+        Session::forget('cart');
 
-        // Convert orders into the required format
-        $history = $orders->map(function ($order) {
-            return [
-                'id' => $order->id,
-                'total' => $order->total_price,
-                'payment_status' => $order->payment_status,
-                'shipment_status' => $order->shipment_status,
-                'items' => $order->orderProducts->map(function ($orderProduct) {
-                    return [
-                        'productId' => $orderProduct->product->id ?? null,
-                        'productName' => $orderProduct->product->name ?? 'Unknown Product',
-                        'quantity' => $orderProduct->quantity,
-                        'price' => $orderProduct->price,
-                        'image' => $orderProduct->product->img_album ?? 'default.jpg',
-                    ];
-                }),
-            ];
-        });
-
-        return view('purchase', compact('history'));
+        return redirect()->route('payment', ['orderId' => $order->id])->with('success', 'Order placed successfully');
     }
 
     public function cancelOrder($orderId)
