@@ -44,13 +44,15 @@
                     <!-- Image Album -->
                     <div class="mb-3">
                         <label for="editInventoryImgAlbum" class="form-label">Image Album</label>
-                        <input type="file" class="form-control" name="img_album" id="editInventoryImgAlbum" accept="image/*">
+                        <input type="file" class="form-control" name="img_album" id="editInventoryImgAlbum" accept="image/*" onchange="validateImageFile(this, 'editInventoryImgAlbumError')">
+                        <span id="editInventoryImgAlbumError" class="text-danger d-none">Please upload a valid image file (jpg, jpeg, png).</span>
                     </div>
-
+                    
                     <!-- Image Description -->
                     <div class="mb-3">
                         <label for="editInventoryImgDesc" class="form-label">Image Description</label>
-                        <input type="file" class="form-control" name="img_desc" id="editInventoryImgDesc" accept="image/*">
+                        <input type="file" class="form-control" name="img_desc" id="editInventoryImgDesc" accept="image/*" onchange="validateImageFile(this, 'editInventoryImgDescError')">
+                        <span id="editInventoryImgDescError" class="text-danger d-none">Please upload a valid image file (jpg, jpeg, png).</span>
                     </div>
                 </div>
                 <div class="modal-footer">

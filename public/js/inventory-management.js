@@ -69,6 +69,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// Validate image file type
+function validateImageFile(input, errorElementId) {
+    const allowedExtensions = ['jpg', 'jpeg', 'png'];
+    const file = input.files[0];
+    const errorElement = document.getElementById(errorElementId);
+
+    if (file) {
+        const fileExtension = file.name.split('.').pop().toLowerCase();
+        if (!allowedExtensions.includes(fileExtension)) {
+            errorElement.classList.remove('d-none');
+            input.value = ''; // Clear the invalid file
+            disableSubmitButton(true); // Disable the submit button
+        } else {
+            errorElement.classList.add('d-none');
+            disableSubmitButton(false); // Enable the submit button
+        }
+    } else {
+        errorElement.classList.add('d-none');
+        disableSubmitButton(false); // Enable the submit button if no file is selected
+    }
+}
+
+// Disable or enable the submit button
+function disableSubmitButton(disable) {
+    const submitButtons = document.querySelectorAll('button[type="submit"]');
+    submitButtons.forEach(button => {
+        button.disabled = disable;
+    });
+}
+
 // Utility function to close a modal by ID.
 function closeModal(modalId) {
     const modalElement = document.getElementById(modalId);

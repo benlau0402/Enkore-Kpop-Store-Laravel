@@ -1,4 +1,4 @@
-<div class="modal fade @if (session('modal') === 'addInventoryModal') show @endif" id="addInventoryModal" tabindex="-1" aria-labelledby="addInventoryModalLabel" aria-hidden="true" @if (session('modal') === 'addInventoryModal') style="display: block;" @endif>
+<div class="modal fade @if (session('modal') === 'addInventoryModal') show @endif" id="addInventoryModal" tabindex="-1" aria-labelledby="addInventoryModalLabel" aria-hidden="true" @if (session('modal')==='addInventoryModal' ) style="display: block;" @endif>
     <div class="modal-dialog">
         <div class="modal-content">
             <form action="{{ route('inventory.store') }}" method="POST" enctype="multipart/form-data">
@@ -38,17 +38,18 @@
                         <label for="addInventoryPrice" class="form-label">Price</label>
                         <input type="number" class="form-control" name="price" id="addInventoryPrice" step="0.01" required>
                     </div>
-
                     <!-- Image Album -->
                     <div class="mb-3">
                         <label for="addInventoryImgAlbum" class="form-label">Image Album</label>
-                        <input type="file" class="form-control" name="img_album" id="addInventoryImgAlbum" accept="image/*" required>
+                        <input type="file" class="form-control" name="img_album" id="addInventoryImgAlbum" accept="image/*" required onchange="validateImageFile(this, 'addInventoryImgAlbumError')">
+                        <span id="addInventoryImgAlbumError" class="text-danger d-none">Please upload a valid image file (jpg, jpeg, png).</span>
                     </div>
 
                     <!-- Image Description -->
                     <div class="mb-3">
                         <label for="addInventoryImgDesc" class="form-label">Image Description</label>
-                        <input type="file" class="form-control" name="img_desc" id="addInventoryImgDesc" accept="image/*" required>
+                        <input type="file" class="form-control" name="img_desc" id="addInventoryImgDesc" accept="image/*" required onchange="validateImageFile(this, 'addInventoryImgDescError')">
+                        <span id="addInventoryImgDescError" class="text-danger d-none">Please upload a valid image file (jpg, jpeg, png).</span>
                     </div>
                 </div>
                 <div class="modal-footer">
