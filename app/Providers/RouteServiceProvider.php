@@ -29,8 +29,10 @@ class RouteServiceProvider extends ServiceProvider
     {
         $user = Auth::user();
 
-        if ($user->role === 'admin') {
-            return '/dashboard'; // Admins go to the dashboard
+        if ($user->role === 'admin' || $user->role === 'superadmin') {
+            return '/dashboard'; 
+        } elseif ($user->role === 'staff') {
+            return '/shipping-management'; 
         }
 
         return '/'; // Customers go to the homepage
