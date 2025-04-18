@@ -10,7 +10,9 @@
         <tr>
             
             <td class="pd-img">
-                <img src="{{ asset($item['image']) }}" width="50">
+                <a href="{{ route('product.show', ['id' => $item['productId']]) }}">
+                    <img src="{{ asset($item['image']) }}" width="50">
+                </a>
             </td>
             <td class="pd-name">
                 <p>{{ $item['productName'] }}</p>
