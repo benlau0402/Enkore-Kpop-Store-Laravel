@@ -18,7 +18,7 @@
             @foreach($searchProducts as $product)
                 <div class="products-container">
                     <!-- Product link/details -->
-                    <a href="#">
+                    <a href="{{ route('product.show', $product->id) }}">
                         <!-- Use the product's image field here -->
                         <img 
                             src="{{ asset($product->img_album) }}" 
@@ -32,16 +32,6 @@
                             <p>RM {{ number_format($product->price, 2) }}</p>
                         </div>
                     </a>
-
-                    <!-- Add-to-cart form -->
-                    <form action="#" method="POST">
-                        @csrf
-                        <input type="hidden" name="productId" value="{{ $product->id }}">
-                        <input type="hidden" name="type" value="add">
-                        <input type="hidden" name="quantity" value="1">
-                        <input type="hidden" name="return_url" value="#">
-                        <button type="submit" class="cart-button" name="cartbtn">Add to cart</button>
-                    </form>
                 </div>
             @endforeach
         </div>

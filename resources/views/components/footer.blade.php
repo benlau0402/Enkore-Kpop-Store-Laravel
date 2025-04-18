@@ -64,7 +64,7 @@
                 <ul class="nav-1ul">
                     <li><a href="{{ route('aboutus') }}">About Us</a></li>
                     <li><a href="{{ route('contactus') }}">Contact Us</a></li>
-                    <li><a href="mailto:hello@kpopmerch.com">Email Us</a></li>
+                    <li><a href="mailto:hello@enkorekpopstore.com">Email Us</a></li>
                 </ul>
             </li>
 
@@ -89,7 +89,6 @@
         <script type="text/javascript" src="{{ asset('js/hamburger.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/password.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/slider.js') }}"></script>
-        <script type="text/javascript" src="{{ asset('js/sortby.js') }}"></script>
     @endsection
 </body>
 </html>
