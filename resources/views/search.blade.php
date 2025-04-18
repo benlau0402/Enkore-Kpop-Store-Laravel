@@ -9,6 +9,8 @@
 
         <!-- Top section with total product count and sort dropdown -->
         <div class="products-sec2">
+            <p>{{ $searchProducts->count() }} Products</p>
+
         </div>
 
         <!-- Products listing -->

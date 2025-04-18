@@ -13,6 +13,8 @@
 
         <!-- Top section with total product count and sort dropdown -->
         <div class="products-sec2">
+            <p>{{ $products->count() }} Products</p>
+
         </div>
 
         <div class="products-sec3">
