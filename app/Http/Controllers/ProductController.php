@@ -27,8 +27,11 @@ class ProductController extends Controller
     {
         // Retrieve product by ID (throws 404 if not found)
         $product = Product::findOrFail($id);
-
-        // Return a 'product' view, passing the product data
-        return view('product', compact('product'));
+    
+        // Check for warnings in the session
+        $warnings = session('warnings', []);
+    
+        // Return a 'product' view, passing the product data and warnings
+        return view('product', compact('product', 'warnings'));
     }
 }

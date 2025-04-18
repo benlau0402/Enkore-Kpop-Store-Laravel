@@ -3,22 +3,25 @@
 <style>
     .reviews {
         max-width: 800px;
-        margin: 2rem auto; 
+        margin: 2rem auto;
         padding: 1rem;
         text-align: center;
         border: 1px solid #ddd;
         border-radius: 8px;
         background-color: #f9f9f9;
     }
+
     .review-list {
         margin-bottom: 2rem;
     }
+
     .review-card {
         margin-bottom: 1.5rem;
         padding: 1rem;
         border-bottom: 1px solid #ddd;
         text-align: left;
     }
+
     /* Form group layout: label on left, input on right */
     .form-group {
         display: flex;
@@ -26,11 +29,14 @@
         justify-content: space-between;
         margin-bottom: 1rem;
     }
+
     .form-group label {
-        width: 150px; /* Fixed label width */
+        width: 150px;
+        /* Fixed label width */
         text-align: left;
         margin-right: 1rem;
     }
+
     .form-group input,
     .form-group textarea {
         flex: 1;
@@ -51,12 +57,22 @@
                     <h2>RM {{ number_format($product->price, 2) }}</h2>
                 </span>
                 <form action="{{ route('cart.add') }}" method='POST'>
-                    <!-- to post needed details to cart.blade.php-->
                     @csrf
                     <input type='hidden' name='productId' value='{{ $product->id }}'>
                     <input type='number' class='pd-quantity' name="quantity" min='1' value="1">
                     <button type='submit' class='btn' name='cartbtn'>Add to cart</button>
                 </form>
+
+                {{-- Display warnings if any --}}
+                @if(!empty($warnings))
+                <div class="alert alert-warning mt-3">
+                    <span>
+                        @foreach($warnings as $warning)
+                        <div style="color: red; font-style: italic;">{{ $warning }}</div>
+                        @endforeach
+                    </span>
+                </div>
+                @endif
             </div>
         </div>
 
@@ -91,11 +107,11 @@
                         <li>Photosticker pack</li>
                         <li>Digital Code Card</li>
                         <li>Index sticker</li>
-                        </ul>
+                    </ul>
                 </div>
             </div>
         </div>
-        
+
         <!-- Reviews -->
         <div class="reviews">
             <h2>Product Reviews</h2>
@@ -128,14 +144,14 @@
                     @endcan
                 </div>
                 @empty
-                    <p>No reviews yet. Be the first to leave one!</p>
+                <p>No reviews yet. Be the first to leave one!</p>
                 @endforelse
             </div>
 
             <!-- Submit Review Form -->
             @auth
             @php
-                $hasReviewed = $product->reviews->contains('user_id', auth()->id());
+            $hasReviewed = $product->reviews->contains('user_id', auth()->id());
             @endphp
 
             @unless($hasReviewed)
@@ -158,10 +174,10 @@
                 </form>
             </div>
             @else
-                <p class="text-muted">You have already reviewed this product!</p>
+            <p class="text-muted">You have already reviewed this product!</p>
             @endunless
             @else
-                <p>Please <a href="{{ route('login') }}">login</a> to leave a review!</p>
+            <p>Please <a href="{{ route('login') }}">login</a> to leave a review!</p>
             @endauth
         </div>
     </div>

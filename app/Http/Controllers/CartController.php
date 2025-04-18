@@ -30,13 +30,21 @@ class CartController extends Controller
     public function addToCart(Request $request)
     {
         $product = Product::find($request->productId);
-
+    
         if (!$product) {
             return redirect()->back()->with('error', 'Product not found');
         }
-
+    
+        // Check if the requested quantity exceeds the available stock
         $cart = Session::get('cart', []);
-
+        $existingQuantity = isset($cart[$product->id]) ? $cart[$product->id]['quantity'] : 0;
+        $totalRequestedQuantity = $existingQuantity + $request->quantity;
+    
+        if ($totalRequestedQuantity > $product->quantity) {
+            $warnings[] = 'Requested quantity for "' . $product->name . '" exceeds available stock. Quantity has been adjusted to the maximum available.';
+            return redirect()->route('product.show', $product->id)->with('warnings', $warnings);
+        }
+    
         // If product already exists in cart, update quantity
         if (isset($cart[$product->id])) {
             $cart[$product->id]['quantity'] += $request->quantity;
@@ -50,9 +58,9 @@ class CartController extends Controller
                 'image' => $product->img_album
             ];
         }
-
+    
         Session::put('cart', $cart);
-
+    
         return redirect()->route('cart')->with('success', 'Product added to cart');
     }
 
@@ -60,9 +68,26 @@ class CartController extends Controller
     public function updateCart(Request $request)
     {
         $cart = Session::get('cart', []);
-
+    
         foreach ($request->cartIds as $index => $cartId) {
             if (isset($cart[$cartId])) {
+                $product = Product::find($cartId);
+    
+                if (!$product) {
+                    return redirect()->route('cart')->with('error', 'Product not found in the database');
+                }
+    
+                // Check if the requested quantity exceeds the available stock
+                                if ($request->quantity[$index] > $product->quantity) {
+                    $warnings[] = 'Requested quantity for "' . $product->name . '" exceeds available stock. Quantity has been adjusted to the maximum available.';
+                    $cart[$cartId]['quantity'] = $product->quantity; // Adjust to max available stock
+                }
+                Session::put('cart', $cart);
+                
+                if (!empty($warnings)) {
+                    return redirect()->route('cart')->with('warnings', $warnings);
+                }
+    
                 if ($request->quantity[$index] <= 0) {
                     // Remove item from cart if quantity is 0 or less
                     unset($cart[$cartId]);
@@ -72,9 +97,9 @@ class CartController extends Controller
                 }
             }
         }
-
+    
         Session::put('cart', $cart);
-
+    
         return redirect()->route('cart')->with('success', 'Cart updated successfully');
     }
 
