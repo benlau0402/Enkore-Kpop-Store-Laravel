@@ -27,6 +27,10 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+        
+        Gate::define('isCustomer', function ($user) {
+            return $user->role === 'customer';
+        });
     
         Gate::define('isAdmin', function ($user) {
             return $user->role === 'admin';

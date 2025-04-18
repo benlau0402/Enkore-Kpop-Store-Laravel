@@ -104,7 +104,7 @@ Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('search', [SearchController::class, 'searchProducts'])->name('search');
 Route::get('/autocomplete', [SearchController::class, 'searchAutoComplete'])->name('searchprodectajax');
 
-Route::middleware(['auth', 'role:customer'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     // Show the profile
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
