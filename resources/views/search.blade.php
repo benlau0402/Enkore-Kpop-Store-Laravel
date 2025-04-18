@@ -9,16 +9,6 @@
 
         <!-- Top section with total product count and sort dropdown -->
         <div class="products-sec2">
-            <p>{{ $searchProducts->count() }} Products</p>
-            <label class="sortby">
-                Sort By
-                <select id="sort-product" name="sort" onchange="sortProducts()">
-                    <option value="alphabetical-a-to-z">Alphabetical A-Z</option>
-                    <option value="alphabetical-z-to-a">Alphabetical Z-A</option>
-                    <option value="highest-price">Highest Price</option>
-                    <option value="lowest-price">Lowest Price</option>
-                </select>
-            </label>
         </div>
 
         <!-- Products listing -->
