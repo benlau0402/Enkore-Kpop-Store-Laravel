@@ -84,10 +84,7 @@
     </footer>
 
     @section('scripts')
-        <script type="text/javascript" src="{{ asset('js/account.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/bestselling.js') }}"></script>
-        <script type="text/javascript" src="{{ asset('js/hamburger.js') }}"></script>
-        <script type="text/javascript" src="{{ asset('js/password.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/slider.js') }}"></script>
     @endsection
 </body>
